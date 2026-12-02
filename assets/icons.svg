@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="droplet" viewBox="0 0 24 24">
+    <path d="M12 3.2c-1.9 2.7-6.7 7-6.7 11.1a6.7 6.7 0 0 0 13.4 0c0-4.1-4.8-8.4-6.7-11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M8.4 14a3.7 3.7 0 0 0 3.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="car" viewBox="0 0 24 24">
+    <path d="m5 11 1.8-4.5A2 2 0 0 1 8.6 5h6.8a2 2 0 0 1 1.8 1.5L19 11M5 11h14l1.7 1.8V18H3.3v-5.2ZM6 18v2m12-2v2M6.5 14.4h2m7 0h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="pipette" viewBox="0 0 24 24">
+    <path d="m14 6 4 4-7.2 7.2a3 3 0 0 1-1.4.8L5 19l1-4.4a3 3 0 0 1 .8-1.4L14 6Zm0 0 1.8-1.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L18 10M5 19l-2 2m9.5-13.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mix" viewBox="0 0 24 24">
+    <path d="M3 13h18a9 7.5 0 0 1-18 0Zm2.5 0a6 2.7 0 0 1 12 0m-7.5-2 6.5-7M17 4l1.8-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="spray" viewBox="0 0 24 24">
+    <path d="M3 10h11v5H9l-1 6H5l.8-6H3Zm3-6h6v6m4 1 2-1.5m-2 4h3m-3 2 2 2m2-8 1-.5m0 4h1m-2 4.5 1 .5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="trophy" viewBox="0 0 24 24">
+    <path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4m-4 3v4m-4 1h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="help" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M9.3 9a2.7 2.7 0 1 1 4.4 2.1c-1.1.9-1.7 1.4-1.7 2.9m0 2.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="chevron" viewBox="0 0 24 24">
+    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <path d="M6 3v4m12-4v4M3.5 9h17M5 5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 5Zm5 9 1.5 1.5 3-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="practice" viewBox="0 0 24 24">
+    <path d="M20.4 12a3.9 3.9 0 0 1-6.9 2.4L9.3 9.6a3.9 3.9 0 1 0 0 4.8l4.2-4.8a3.9 3.9 0 0 1 6.9 2.4Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="booth" viewBox="0 0 24 24">
+    <path d="M3.5 21V4h17v17M6 8h12m-9 6 1.2-2.5h3.6L15 14m-6 0h6l1.4 1.5V19H7.6v-3.5ZM9.6 19v1.5m4.8-1.5v1.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cards" viewBox="0 0 24 24">
+    <path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h9A1.5 1.5 0 0 1 20 4.5v11a1.5 1.5 0 0 1-1.5 1.5H17M5.5 7h10A1.5 1.5 0 0 1 17 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 19.5v-11A1.5 1.5 0 0 1 5.5 7ZM7 10h7v7H7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="rotate-left" viewBox="0 0 24 24">
+    <path d="M4.5 6v5h5m-4.5 0a7.3 7.3 0 1 1 1.8 6.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="rotate-right" viewBox="0 0 24 24">
+    <path d="M19.5 6v5h-5m4.5 0a7.3 7.3 0 1 0-1.8 6.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sedan" viewBox="0 0 24 24">
+    <path d="M3 15.5v-2.8l3.2-1 3.1-3.4H16l3.1 3.5 1.9.8v2.9h-2.5m-4.2 0h-4.6m-4.2 0H3m6.7 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Zm8.8 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sport" viewBox="0 0 24 24">
+    <path d="M2.8 15.5v-2l5-1.5 2.6-2.7h4.7l3.3 2.1 2.8 1.1v3h-2.7m-4.2 0h-4.6m-4.2 0H2.8m6.9 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Zm8.8 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="suv" viewBox="0 0 24 24">
+    <path d="M3 15.5v-5l2.6-.6L7.5 6H17l2.4 3.4 1.6 1.4v4.7h-2.5m-4.2 0H9.7m-4.2 0H3m6.7 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Zm8.8 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0ZM8 9.5h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="knife" viewBox="0 0 24 24">
+    <path d="m14.5 9.5 1.7 1.7-3 3-.4 2.2L5 20l-1-1 3.6-7.8 2.2-.4L13 7.6m0 0 4-4a2.3 2.3 0 0 1 3.3 3.3l-4.1 4.3Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="stick" viewBox="0 0 24 24">
+    <path d="m4.7 15.8 10.9-11a2.5 2.5 0 0 1 3.5 3.6l-11 10.9a2.5 2.5 0 0 1-3.4-3.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="undo" viewBox="0 0 24 24">
+    <path d="M8 6 3.5 10.5 8 15m-4.5-4.5H15a4 4 0 0 1 0 8h-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="trash" viewBox="0 0 24 24">
+    <path d="M4.5 6.5h15m-10-3h5l1 3m-9.5 0 .8 12a2 2 0 0 0 2 2h6.4a2 2 0 0 0 2-2l.8-12m-7.5 4v6m3-6v6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24">
+    <path d="M3.5 7h2.1c5.9 0 6.9 10 12.9 10h2m-3-3 3 3-3 3m-14-3h2.1c1.2 0 2.2-.4 3-1.1m6.6-7.8c.9-.7 2-1.1 3.3-1.1h2m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24">
+    <path d="M8.5 8h10A1.5 1.5 0 0 1 20 9.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 7 19.5v-10A1.5 1.5 0 0 1 8.5 8ZM4 15V4.5A1.5 1.5 0 0 1 5.5 3H16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="M8 5.5 19 12 8 18.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
