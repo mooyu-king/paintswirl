@@ -5,31 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101215">
   <title>Paint Swirl Game | Daily &amp; Car Paint Challenges</title>
-  <meta name="description" content="Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or blend and spray one coat onto the daily vehicle.">
+  <meta name="description" content="Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or choose a car and spray one daily coat.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://paintswirlgame.xyz/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paint Swirl Game">
   <meta property="og:title" content="Paint Swirl Game | Daily &amp; Car Paint Challenges">
-  <meta property="og:description" content="Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or blend and spray one coat onto the daily vehicle.">
+  <meta property="og:description" content="Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or choose a car and spray one daily coat.">
   <meta property="og:url" content="https://paintswirlgame.xyz/">
   <meta property="og:image" content="https://paintswirlgame.xyz/assets/paintswirlgame-daily-cover.webp">
   <meta property="og:image:alt" content="A mixing bowl with colorful pigments and a palette knife">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Paint Swirl Game | Daily &amp; Car Paint Challenges">
-  <meta name="twitter:description" content="Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or blend and spray one coat onto the daily vehicle.">
+  <meta name="twitter:description" content="Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or choose a car and spray one daily coat.">
   <meta name="twitter:image" content="https://paintswirlgame.xyz/assets/paintswirlgame-daily-cover.webp">
   <meta name="twitter:image:alt" content="A mixing bowl with colorful pigments and a palette knife">
-  <link rel="stylesheet" href="/assets/landing.css?v=6">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Paint Swirl Game","url":"https://paintswirlgame.xyz/","description":"Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or blend and spray one coat onto the daily vehicle."}</script>
-  <script src="/assets/landing.js?v=3" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/landing.css?v=9">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Paint Swirl Game","url":"https://paintswirlgame.xyz/","description":"Play Paint Swirl Game in your browser. Match the daily color, practice pigment mixing, or choose a car and spray one daily coat."}</script>
+  <script src="/assets/landing.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="shell header-inner">
   <a class="brand" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Paint Swirl Game</a>
   <nav class="site-nav" aria-label="Main navigation">
-    <a href="/paint-swirl-daily-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Daily</a><a href="/paint-swirl-car-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg>Car</a><a href="/paint-swirl-daily-game/#leaderboard"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trophy"></use></svg>Leaderboard</a>
+    <a href="/paint-swirl-daily-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Daily</a><a href="/paint-swirl-car-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg>Car</a><a href="/paint-swirl-practice-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#practice"></use></svg>Practice</a><a href="/leaderboard/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trophy"></use></svg>Leaderboard</a>
   </nav>
   <details class="install" id="install">
     <summary><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>Install App</summary>
@@ -41,34 +42,38 @@
     </div>
   </details>
 </div></header>
+  <aside class="site-updates shell" aria-label="Game updates">
+  <div class="updates-window"><div class="updates-track"><div class="updates-group"><a href="/paint-swirl-practice-game/" target="_blank" rel="noopener noreferrer" aria-label="Practice · Ten basic colors (opens in a new tab)">Practice · Ten basic colors</a><a href="/paint-swirl-car-game/" target="_blank" rel="noopener noreferrer" aria-label="Car · Choose a Chiron or G-Class (opens in a new tab)">Car · Choose a Chiron or G-Class</a><a href="/paint-swirl-daily-game/" target="_blank" rel="noopener noreferrer" aria-label="Daily · A new color challenge each day (opens in a new tab)">Daily · A new color challenge each day</a></div><div class="updates-group" aria-hidden="true"><a href="/paint-swirl-practice-game/" target="_blank" rel="noopener noreferrer" aria-label="Practice · Ten basic colors (opens in a new tab)" tabindex="-1">Practice · Ten basic colors</a><a href="/paint-swirl-car-game/" target="_blank" rel="noopener noreferrer" aria-label="Car · Choose a Chiron or G-Class (opens in a new tab)" tabindex="-1">Car · Choose a Chiron or G-Class</a><a href="/paint-swirl-daily-game/" target="_blank" rel="noopener noreferrer" aria-label="Daily · A new color challenge each day (opens in a new tab)" tabindex="-1">Daily · A new color challenge each day</a></div></div></div>
+  <button class="updates-toggle" type="button" aria-label="Pause updates" title="Pause updates" aria-pressed="false" hidden>Ⅱ</button>
+</aside>
   <main id="main" class="shell home-overview game-page">
   <section id="challenge" class="intro" aria-labelledby="home-title">
     <div>
       <h1 id="home-title">Paint Swirl <em>Game</em></h1>
-      <p>Match today’s color, practice mixing paint, or spray the featured car.</p>
+      <p>Match today’s color, practice mixing paint, or spray a car of your choice.</p>
     </div>
     <nav class="game-modes" aria-label="Game modes">
-      <a href="/play/#color" target="swirl-game" data-game-mode="color" aria-current="true">
+      <a href="/paint-swirl-daily-game/" data-game-mode="color" aria-current="true">
         <img src="/assets/paintswirlgame-mode-daily.webp" alt="" width="384" height="216" decoding="async">
         <span class="game-mode-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#calendar"></use></svg><span>Daily</span></span>
       </a>
-      <a href="/play/#car" target="swirl-game" data-game-mode="car">
+      <a href="/paint-swirl-car-game/" data-game-mode="car">
         <img src="/assets/paintswirlgame-mode-car.webp" alt="" width="384" height="216" decoding="async">
         <span class="game-mode-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg><span>Car</span></span>
       </a>
-      <a href="/play/#practice" target="swirl-game" data-game-mode="practice">
+      <a href="/paint-swirl-practice-game/" data-game-mode="practice">
         <img src="/assets/paintswirlgame-mode-practice.webp" alt="" width="384" height="216" decoding="async">
         <span class="game-mode-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#practice"></use></svg><span>Practice</span></span>
       </a></nav>
   </section>
   <section class="game-player" id="play" aria-label="Play Paint Swirl Game">
-    <div class="game-hints" id="game-instructions" aria-live="polite"><p data-game-hint="color">Pick a pigment. Drag across the dish or use Mix, then select Score. You get three attempts.</p><p data-game-hint="car" hidden>Add pigments to the spray cup, then select Mix &amp; Spray. You get one daily coat.</p><p data-game-hint="practice" hidden>Mix and score at your own pace. Choose a new target whenever you like.</p></div>
-    <iframe class="game-frame" name="swirl-game" src="/play/#color" title="Paint Swirl Game player" aria-describedby="game-instructions" loading="eager" allow="clipboard-write"></iframe>
-    <a class="inline-link" href="/play/#color" data-game-direct>Open the game on its own</a>
+    <div class="game-hints" id="game-instructions"><p>Pick a pigment. Drag across the dish or use Mix, then select Score. You get three attempts.</p></div>
+    <iframe class="game-frame" src="/play/#color" title="Paint Swirl Game player" aria-describedby="game-instructions" loading="eager" allow="clipboard-write"></iframe>
+    <a class="inline-link" href="/play/#color">Open the game on its own</a>
   </section>
   <nav class="mode-grid" aria-label="Game guides">
     <a class="mode-card daily-card" href="/paint-swirl-daily-game/">
-      <img class="mode-cover" src="/assets/paintswirlgame-daily-cover.webp" alt="A mixing bowl with colorful pigments and a palette knife" width="763" height="507" loading="eager">
+      <span class="mode-cover"><img src="/assets/paintswirlgame-daily-cover.webp" alt="A mixing bowl with colorful pigments and a palette knife" loading="eager"></span>
       <div class="mode-body">
         <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg></span>
         <div><h2>Daily</h2><p>Match a shared color each day and see how scores will rank.</p></div>
@@ -76,10 +81,18 @@
       </div>
     </a>
     <a class="mode-card car-card" href="/paint-swirl-car-game/">
-      <img class="mode-cover" src="/assets/paintswirlgame-booth.webp" alt="Concept illustration of a green sports car in a paint booth" width="763" height="507" loading="eager">
+      <span class="mode-cover"><img src="/assets/paintswirlgame-booth.webp" alt="Concept illustration of a green sports car in a paint booth" loading="eager"></span>
       <div class="mode-body">
         <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg></span>
-        <div><h2>Car</h2><p>Match the featured vehicle in one daily spray and compare both finishes.</p></div>
+        <div><h2>Car</h2><p>Choose a car, match the daily color, and compare both finishes after one spray.</p></div>
+        <span class="mode-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"></use></svg></span>
+      </div>
+    </a>
+    <a class="mode-card practice-card" href="/paint-swirl-practice-game/">
+      <span class="mode-cover"><img src="/assets/paintswirlgame-mode-practice.webp" alt="Paint swatches and a palette knife on the practice workbench" loading="eager"></span>
+      <div class="mode-body">
+        <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#practice"></use></svg></span>
+        <div><h2>Practice</h2><p>Mix ten basic colors and move to the next target whenever you like.</p></div>
         <span class="mode-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"></use></svg></span>
       </div>
     </a></nav>
@@ -95,10 +108,10 @@
           <h3>Build a mix by eye</h3>
           <p>Daily starts with a flat color swatch. Look for its strongest hue and decide if it is light, deep, muted or vivid. Add measured parts from six pigments, stir the paint into an even shade, then look at your mix and the target together. You can focus on a small change each time you adjust the paint.</p>
           <p>The format works well if you like a quick puzzle with a clear answer. Each Daily challenge has a shared target. You can try to improve a recipe, compare approaches with a friend, or return for a different color on another day.</p>
-          <p id="scores">The Daily leaderboard is designed to compare attempts at the same target. It will list closer paint matches higher. Its page also explains the score and shows the current submission status.</p>
+          <p id="scores">The Daily leaderboard compares complete rounds for the same target. Three scored mixes make a total out of 300. The highest submitted totals appear on the podium when the shared board is available.</p>
           <div class="page-jumps">
             <a href="/paint-swirl-daily-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Daily guide</a>
-            <a href="/paint-swirl-daily-game/#leaderboard"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trophy"></use></svg>Daily leaderboard</a>
+            <a href="/leaderboard/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trophy"></use></svg>Daily leaderboard</a>
           </div>
         </div>
       </div>
@@ -106,13 +119,13 @@
     <section id="car" class="mode-section car-section" aria-labelledby="car-title">
       <header class="section-heading">
         <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg></span>
-        <div><h2 id="car-title">Car paint and spray booth</h2><p>Study the featured vehicle, mix paint in the spray gun, and use one daily coating to match its finish.</p></div>
+        <div><h2 id="car-title">Car paint and spray booth</h2><p>Choose a vehicle, mix paint in the spray gun, and use one daily coat to match the target finish.</p></div>
       </header>
       <div class="overview-feature">
         <figure><img src="/assets/paintswirlgame-spray.webp" width="763" height="507" alt="A spray gun applying orange paint to a vehicle body panel" loading="lazy"><figcaption>Digital spray booth · Illustration</figcaption></figure>
         <div>
           <h3>Choose a body for your paint</h3>
-          <p>The garage shows a Bugatti Chiron and a Mercedes-Benz G-Class. Compare the same paint across the Chiron’s low hood and the G-Class’s upright doors. The Car page lets you switch between screenshots of the two vehicles.</p>
+          <p>Choose a Bugatti Chiron or a Mercedes-Benz G-Class in the game. The two cars share the same daily target. The Car page also has a gallery where you can compare the Chiron’s low hood with the G-Class’s upright doors.</p>
           <p>The color you mix is meant to become the coat on the body panels. The 3D booth shows paint color alongside reflections, clearcoat highlights and shadows. Glass and tires keep their own appearance. Comparing the same panel under the same light lets you see what changed in the paint.</p>
           <p>You can aim for the most accurate color and still discover a shade you would choose for your own virtual car. The Car mode brings both decisions into the same paint challenge.</p>
           <div class="page-jumps"><a href="/paint-swirl-car-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg>Car game guide</a><a href="/paint-swirl-car-game/#garage"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#spray"></use></svg>View the garage</a></div>
@@ -133,7 +146,7 @@
     </section>
     <section class="reading-guide">
       <h2>Pick the mode that fits today's challenge</h2>
-      <p>Open Daily when you want one shared target and three attempts to refine your mix. Open Car to match the featured vehicle in one coating and compare the two finishes side by side. Use Practice when you want as many fresh targets as you like and time to learn what each pigment does.</p>
+      <p>Open Daily when you want one shared target and three attempts to refine your mix. Open Car to choose a vehicle and match the target in one coating, then compare both finishes. Open <a href="/paint-swirl-practice-game/">Practice</a> to learn ten basic colors in rounds you can replay at any time.</p>
       <p>Start alongside the swatches in the player. The pigment counters show how much paint you have used. If you add a part by mistake, use Undo before blending. Daily and Car keep their own attempts, so a practice round leaves your daily challenges available.</p>
     </section>
     <section class="reading-guide">
@@ -156,11 +169,11 @@
   </article>
   <section id="faq" class="faq" aria-labelledby="faq-title">
     <header class="section-heading"><div><h2 id="faq-title">Questions about Paint Swirl Game</h2></div></header>
-    <details><summary>What is Paint Swirl Game?</summary><p>It is a browser game with a Daily swatch challenge, unlimited practice targets and a Car paint booth.</p></details>
-    <details><summary>Where is the Daily leaderboard?</summary><p>See the <a href="/paint-swirl-daily-game/#leaderboard">Daily leaderboard</a> for the planned ranking and current submission status.</p></details>
-    <details><summary>How is Car different from Daily?</summary><p>Car features one vehicle and one coating per day in the 3D booth. Daily gives you three tries to match a shared swatch.</p></details>
+    <details><summary>What is Paint Swirl Game?</summary><p>It is a browser game with a Daily swatch challenge, ten repeatable Practice colors and a Car paint booth.</p></details>
+    <details><summary>Where is the Daily leaderboard?</summary><p>Open the <a href="/leaderboard/">Daily leaderboard</a> to see today’s submitted scores and the status of the shared board.</p></details>
+    <details><summary>How is Car different from Daily?</summary><p>Car offers two vehicles and one daily coat in the 3D booth. Daily gives you three tries to match a shared swatch.</p></details>
     <details><summary>How do I start?</summary><p>Use the pigment controls in the <a href="#play">player at the top of this page</a>. Choose Daily, Car or Practice above the player to switch modes.</p></details>
-    <details><summary>Which models are in the Car garage?</summary><p>The selectable gallery shows the Bugatti Chiron and Mercedes-Benz G-Class.</p></details>
+    <details><summary>Which models are in the Car garage?</summary><p>You can select the Bugatti Chiron or Mercedes-Benz G-Class in both the gallery and the playable booth.</p></details>
     <details><summary>Is the pigment mix a digital approximation?</summary><p>Yes. It follows a model of how paint pigments behave. A real finish also depends on the surface, coating and lighting.</p></details>
     <details><summary>Does a brighter reflection improve the score?</summary><p>The score compares the base shade with its target. Highlights affect the finish you see in the booth.</p></details>
   </section>
@@ -170,7 +183,7 @@
   <div class="footer-main">
     <div class="footer-brand"><a class="brand" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Paint Swirl Game</a><p>A browser game for daily color matching and car paint.</p></div>
     <div class="footer-links">
-      <nav aria-label="Explore"><h2>Explore</h2><a href="/paint-swirl-daily-game/">Daily challenge</a><a href="/paint-swirl-car-game/">Car paint challenge</a><a href="/paint-swirl-daily-game/#leaderboard">Daily leaderboard</a></nav>
+      <nav aria-label="Explore"><h2>Explore</h2><a href="/paint-swirl-daily-game/">Daily challenge</a><a href="/paint-swirl-car-game/">Car paint challenge</a><a href="/paint-swirl-practice-game/">Practice colors</a><a href="/leaderboard/">Daily leaderboard</a></nav>
       <nav aria-label="Resources"><h2>Resources</h2><a href="/#how-to-play">How it works</a><a href="/paint-swirl-daily-game/#scoring">Scoring rules</a><a href="/#faq">FAQ</a></nav>
       <nav aria-label="Contact and information"><h2>Contact &amp; info</h2><a href="/about/">About Us</a><a href="/privacy/">Privacy Policy</a><a href="/contact/">Contact</a><a href="/terms/">Terms of Service</a></nav>
     </div>

@@ -6,6 +6,7 @@
 /.wrangler/
 /wrangler.*
 /node_modules/
+/_server/
 /[Rr][Ee][Aa][Dd][Mm][Ee]*
 /AGENTS.md
 /HANDOFF.md

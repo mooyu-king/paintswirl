@@ -1,8 +1,11 @@
 {
   "name": "paintswirl",
   "compatibility_date": "2026-12-02",
+  "main": "_server/worker.mjs",
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/daily-leaderboard"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   }

@@ -1,3 +1,7 @@
+if (location.pathname === "/paint-swirl-daily-game/" && location.hash === "#leaderboard") {
+  location.replace("/leaderboard/" + location.search);
+}
+
 const install = document.querySelector("#install");
 const summary = install.querySelector("summary");
 const copy = install.querySelector("[data-copy]");
@@ -27,24 +31,25 @@ document.addEventListener("click", (event) => {
   if (install.open && !install.contains(event.target)) install.open = false;
 });
 
-const game = document.querySelector(".game-player");
-if (game) {
-  const frame = game.querySelector(".game-frame");
-  const modes = [...document.querySelectorAll(".game-modes [data-game-mode]")];
-  const hints = [...game.querySelectorAll("[data-game-hint]")];
-  const direct = game.querySelector("[data-game-direct]");
+const updatesToggle = document.querySelector(".updates-toggle");
+if (updatesToggle) {
+  const updates = updatesToggle.closest(".site-updates");
+  updatesToggle.hidden = false;
+  updates.classList.add("updates-ready");
+  updatesToggle.addEventListener("click", () => {
+    const paused = updates.classList.toggle("updates-paused");
+    const label = paused ? "Resume updates" : "Pause updates";
+    updatesToggle.setAttribute("aria-pressed", String(paused));
+    updatesToggle.setAttribute("aria-label", label);
+    updatesToggle.title = label;
+    updatesToggle.textContent = paused ? "▶" : "Ⅱ";
+  });
+}
+
+const frame = document.querySelector(".game-frame");
+if (frame) {
   let playerDocument;
   let observer;
-
-  const updateMode = () => {
-    const active = modes.find(link => "#" + link.dataset.gameMode === frame.contentWindow.location.hash) ?? modes[0];
-    modes.forEach(link => {
-      if (link === active) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
-    hints.forEach(hint => { hint.hidden = hint.dataset.gameHint !== active.dataset.gameMode; });
-    direct.href = active.href;
-  };
 
   const attachPlayer = () => {
     const loaded = frame.contentDocument;
@@ -61,18 +66,112 @@ if (game) {
       observer.observe(root);
     }
     fit();
-    frame.contentWindow.addEventListener("hashchange", updateMode);
-    updateMode();
   };
 
   frame.addEventListener("load", attachPlayer);
   attachPlayer();
-  modes.forEach(link => link.addEventListener("click", (event) => {
-    if (!playerDocument || frame.contentDocument !== playerDocument ||
-        event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    frame.contentWindow.location.replace(link.href);
-  }));
+}
+
+const standings = document.querySelector("#leaderboard");
+if (standings) {
+  const status = standings.querySelector("#leaderboard-status");
+  const podium = standings.querySelector("#leaderboard-podium");
+  const table = standings.querySelector("#leaderboard-table");
+  const submit = standings.querySelector("#leaderboard-submit");
+  const endpoint = "/api/daily-leaderboard";
+  const resultKey = date => `chroma-garage:v1:color:${date}`;
+  const visitorKey = "paintswirl:leaderboard-participant";
+  const postedKey = "paintswirl:leaderboard-last-post";
+  let day;
+
+  function savedValue(key) {
+    try { return localStorage.getItem(key); }
+    catch { return null; }
+  }
+  function refreshSubmit() {
+    let attempts;
+    try { attempts = JSON.parse(savedValue(resultKey(day)))?.attempts; }
+    catch { attempts = null; }
+    submit.hidden = !day || attempts?.length !== 3 || !globalThis.crypto?.randomUUID || savedValue(postedKey) === day;
+  }
+  function renderBoard(entries) {
+    const best = entries.slice(0, 3);
+    const rest = entries.slice(3, 100);
+    const format = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+    podium.replaceChildren(...best.map(({ rank, label, score }) => {
+      const card = document.createElement("li");
+      card.value = rank;
+      for (const [className, value] of [
+        ["podium-medal", rank], ["podium-name", label], ["podium-score", format.format(score)],
+      ]) {
+        const item = document.createElement("span");
+        item.className = className;
+        item.textContent = value;
+        card.append(item);
+      }
+      return card;
+    }));
+    const rows = table.tBodies[0];
+    rows.replaceChildren();
+    for (const { rank, label, score } of rest) {
+      const row = rows.insertRow();
+      for (const value of [rank, label, format.format(score)]) row.insertCell().textContent = value;
+    }
+    podium.hidden = best.length === 0;
+    table.hidden = rest.length === 0;
+  }
+  async function loadBoard(options) {
+    const response = await fetch(endpoint, { cache: "no-store", ...options });
+    if (!response.headers.get("content-type")?.includes("application/json")) {
+      throw new Error("The shared leaderboard is unavailable.");
+    }
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error ?? "The shared leaderboard is unavailable.");
+    day = payload.day;
+    renderBoard(payload.entries);
+    status.textContent = payload.entries.length ? `${day} UTC` : `No scores submitted for ${day} UTC yet.`;
+    refreshSubmit();
+  }
+  submit.addEventListener("click", async () => {
+    submit.disabled = true;
+    try {
+      const roundDay = day;
+      const { attempts } = JSON.parse(savedValue(resultKey(roundDay)));
+      const participant = savedValue(visitorKey) ?? crypto.randomUUID();
+      localStorage.setItem(visitorKey, participant);
+      await loadBoard({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ day: roundDay, participant, attempts }),
+      });
+      localStorage.setItem(postedKey, roundDay);
+      refreshSubmit();
+      status.textContent = `Score submitted for ${roundDay} UTC.`;
+    } catch (error) {
+      status.textContent = error.message;
+      if (new Date().toISOString().slice(0, 10) !== day) refreshBoard();
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  function refreshBoard() {
+    loadBoard().catch(error => {
+      day = undefined;
+      renderBoard([]);
+      refreshSubmit();
+      status.textContent = error.message;
+    });
+  }
+  window.addEventListener("storage", event => {
+    if (event.key === resultKey(day) || event.key === postedKey) refreshSubmit();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) refreshBoard();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && new Date().toISOString().slice(0, 10) !== day) refreshBoard();
+  });
+  refreshBoard();
 }
 
 const liveDomain = "paintswirlgame.xyz";

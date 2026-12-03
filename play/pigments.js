@@ -13,11 +13,25 @@ const colors = pigments.map(pigment => new spectral.Color(pigment.hex));
 export const maxDrops = 30;
 export const maxAttempts = 3;
 export const carAttempts = 1;
+export const isCarModel = model => model === 'chiron' || model === 'g-class';
 export const emptyRecipe = () => pigments.map(() => 0);
 export const countDrops = recipe => recipe.reduce((sum, amount) => sum + amount, 0);
 const mixCache = new Map();
 const dayMilliseconds = 86_400_000;
 const colorDeckStart = Date.UTC(2026, 11, 4);
+const practiceColors = [
+  ['Red', [1, 0, 0, 0, 0, 0]],
+  ['Yellow', [0, 1, 0, 0, 0, 0]],
+  ['Blue', [0, 0, 1, 0, 0, 0]],
+  ['Magenta', [0, 0, 0, 1, 0, 0]],
+  ['White', [0, 0, 0, 0, 1, 0]],
+  ['Black', [0, 0, 0, 0, 0, 1]],
+  ['Orange', [1, 1, 0, 0, 0, 0]],
+  ['Green', [0, 1, 1, 0, 0, 0]],
+  ['Purple', [0, 0, 1, 1, 0, 0]],
+  ['Pink', [0, 0, 0, 1, 1, 0]],
+];
+export const practiceColorCount = practiceColors.length;
 
 // Every recipe can score 100 with the in-game palette. The tests check every card
 // against the full range of two-pigment blends and all blends of up to four drops.
@@ -188,6 +202,12 @@ function dailyRecipe(mode, daysSinceStart) {
 }
 
 export function getChallenge(mode, key) {
+  if (mode === 'practice') {
+    const index = Number.isInteger(key) && key >= 0 && key < practiceColorCount ? key : 0;
+    const [name, sourceRecipe] = practiceColors[index];
+    const recipe = [...sourceRecipe];
+    return { key: index, name, recipe, hex: mixPaint(recipe) };
+  }
   const date = Date.parse(`${key}T00:00:00Z`);
   const daysSinceStart = (date - colorDeckStart) / dayMilliseconds;
   // Keep both the current round and saved rounds on their original target.
@@ -202,7 +222,7 @@ export function getChallenge(mode, key) {
   return challenge;
 }
 
-export function replaySession(raw, target, mode='color') {
+export function replaySession(raw, target, mode='color', defaultCarModel='chiron') {
   const validRecipe = recipe => Array.isArray(recipe) && recipe.length === pigments.length &&
     recipe.every(value => Number.isInteger(value) && value >= 0 && value <= maxDrops) &&
     countDrops(recipe) <= maxDrops;
@@ -216,10 +236,14 @@ export function replaySession(raw, target, mode='color') {
     if(index===raw?.painted) painted=attempts.length;
     attempts.push({recipe,hex,...grade(target,hex)});
   }
-  if(mode==='car' && attempts.length) {
-    // Use the old applied coat when present, otherwise keep the first attempt already spent that day.
-    const attempt=attempts[painted??0];
-    return {recipe:attempt.recipe,mixed:true,attempts:[attempt],painted:0};
+  if(mode==='car') {
+    const model = isCarModel(raw?.model) ? raw.model : defaultCarModel;
+    if(attempts.length) {
+      // Use the old applied coat when present, otherwise keep the first attempt spent that day.
+      const attempt=attempts[painted??0];
+      return {recipe:attempt.recipe,mixed:true,attempts:[attempt],painted:0,model};
+    }
+    return {recipe:draft,mixed:false,attempts,painted,model};
   }
   const mixed = raw?.mixed===true && countDrops(draft)>0;
   return { recipe: draft, mixed, attempts, painted };

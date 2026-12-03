@@ -6,10 +6,10 @@ body{margin:0;background:radial-gradient(ellipse at 28% 12%,#1f2a3b 0,transparen
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 button,input,textarea{font:inherit}
-button,.nav-link{min-height:44px}
-button{border:1px solid var(--edge);border-radius:10px;background:#222c3e;color:var(--text);font-weight:650;cursor:pointer;padding:.55rem .7rem}
+button,.nav-link,#daily-home{min-height:44px}
+button,#daily-home{border:1px solid var(--edge);border-radius:10px;background:#222c3e;color:var(--text);font-weight:650;cursor:pointer;padding:.55rem .7rem}
 button:disabled{opacity:.45;cursor:default}
-button:not(:disabled):hover{background:#2d3b51}
+button:not(:disabled):hover,#daily-home:hover{background:#2d3b51}
 .ui-icon{display:block;width:20px;height:20px;flex:0 0 auto}
 .ui-action{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .icon-only{min-width:44px}
@@ -65,6 +65,7 @@ fieldset{margin:0;padding:0;border:0;min-inline-size:0}
 .console-title h2,.result-heading h2{font-size:1.05rem}
 .console-title span,.palette-heading span,.progress-line,.feedback{color:var(--muted);font-size:.76rem}
 .swatches,.utility-actions,.actions,.coat-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.utility-actions:has(#daily-home:not([hidden]),#new-practice:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
 .swatches>div{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--edge);border-radius:9px;overflow:hidden;align-items:center;background:#202938}
 .swatch{grid-column:1/-1;height:49px;box-shadow:inset 0 1px #ffffff38}
 .swatch.empty{background:repeating-linear-gradient(135deg,#2a3545 0,#2a3545 5px,#273140 5px,#273140 10px)}
@@ -72,9 +73,12 @@ fieldset{margin:0;padding:0;border:0;min-inline-size:0}
 .swatches code{color:#c2cee2}
 .vehicles{grid-template-columns:repeat(2,minmax(0,1fr));background:#141b27;border-radius:8px}
 .vehicles label>span{font-size:.73rem}
-.daily-vehicle{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:.5rem .65rem;background:#202938;border:1px solid var(--edge);border-radius:8px;font-size:.83rem}
-.daily-vehicle .ui-icon{width:16px;height:16px;color:var(--accent)}
-.daily-vehicle>span{color:var(--muted);margin-left:auto;font-size:.72rem}
+.daily-vehicle legend{padding:0;margin-bottom:5px;font-size:.83rem;font-weight:650}
+.car-models{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.car-models label>span{height:100%;background:#202938;border:1px solid var(--edge);line-height:1.2}
+.car-models .ui-icon{color:var(--accent)}
+.car-models input:disabled+span{cursor:default}
+#daily-vehicle-limit{margin-top:4px;color:var(--muted);font-size:.72rem}
 .actions:has(#submit[hidden]){grid-template-columns:minmax(0,1fr)}
 #stir:has(#car-stir-text:not([hidden])){background:#bce998;color:#182618;border-color:#a7cb89}
 .palette-heading h3{font-size:.83rem}

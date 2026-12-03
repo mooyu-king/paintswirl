@@ -1,9 +1,13 @@
 import {
-  pigments, maxDrops, maxAttempts, carAttempts, countDrops, emptyRecipe, mixPaint, today, getChallenge, replaySession,
+  pigments, maxDrops, maxAttempts, carAttempts, isCarModel, countDrops, emptyRecipe, mixPaint, today, getChallenge, replaySession,
+  practiceColorCount, grade,
 } from './pigments.js';
 
 const byId = id => document.getElementById(id);
 const svgNamespace = 'http://www.w3.org/2000/svg';
+const carPicker = byId('daily-vehicle');
+const carChoices = carPicker.querySelectorAll('input[name="car-model"]');
+const onGameSite = Boolean(byId('player-root'));
 
 function controlIcon(name) {
   const icon=document.createElementNS(svgNamespace,'svg');
@@ -23,12 +27,11 @@ let mixingTool = 'knife';
 const allowedModes = ['color','car','practice'];
 const modeNames = {color:'Daily Color',car:'Daily Car Paint',practice:'Practice'};
 let mode = allowedModes.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'color';
-let practiceKey = crypto.randomUUID?.() ?? String(Math.random()).slice(2);
+let practiceIndex = 0;
 let challenge;
 let session;
 let practiceSession;
 let view = 'mix';
-const vehicleNames={chiron:'Bugatti Chiron','g-class':'Mercedes-Benz G-Class'};
 let progress = 0;
 let angle = 0;
 let selected = null;
@@ -45,6 +48,7 @@ let storageAvailable = true;
 const key = () => `${storagePrefix}${mode}:${challenge.key}`;
 const feedback = message => byId('feedback').textContent = message;
 const attemptLimit=()=>mode==='car' ? carAttempts : maxAttempts;
+const restoreSession = raw => replaySession(raw,challenge.hex,mode,challenge.model);
 
 function readSave(storageKey) {
   try {
@@ -60,6 +64,7 @@ function snapshot() {
     mixed:session.mixed,
     attempts:session.attempts.map(attempt=>attempt.recipe),
     undo:undoStack,
+    ...(mode==='car' ? {model:session.model} : {}),
   };
 }
 
@@ -71,7 +76,7 @@ function save() {
   }
   try {
     const saved=readSave(key());
-    const current=replaySession(saved,challenge.hex,mode);
+    const current=restoreSession(saved);
     if(current.attempts.length>record.attempts.length) {
       if(mode==='car') {
         session=current;
@@ -95,8 +100,7 @@ function save() {
 }
 
 function load(raw) {
-  session=replaySession(raw,challenge.hex,mode);
-  if(mode==='car') session.mixed=session.attempts.length>0;
+  session=restoreSession(raw);
   undoStack=[];
   if(Array.isArray(raw?.undo) && raw.undo.length<=maxDrops &&
     raw.undo.every(i=>Number.isInteger(i) && i>=0 && i<pigments.length)) {
@@ -146,7 +150,7 @@ function show(next) {
   byId('canvas-hint').textContent=view==='mix' ?
     'Tap a jar to scoop · Drag to mix' : 'Drag to rotate the car';
   if(!studio) status('3D is unavailable. You can still mix and score below.');
-  else if(view==='car' || view==='car-results') studio.selectCar(challenge.model);
+  else if(view==='car' || view==='car-results') studio.selectCar(session.model);
 }
 
 function showCards(animate=true) {
@@ -260,12 +264,13 @@ function render() {
   const hex=session.mixed ? mixPaint(session.recipe) : null;
   const matching=session.attempts.some(attempt=>attempt.hex===hex);
   byId('challenge-title').textContent=modeNames[mode];
-  byId('challenge-date').textContent=mode==='practice' ? 'Unlimited targets' : `${challenge.key} UTC`;
+  byId('challenge-date').textContent=mode==='practice' ? `${practiceIndex + 1} / ${practiceColorCount}` : `${challenge.key} UTC`;
+  byId('target-label').textContent=mode==='practice' ? challenge.name : 'Target';
   byId('result-title').textContent={color:'Daily results',car:'Car paint results',practice:'Practice results'}[mode];
-  byId('daily-vehicle').hidden=!isCar;
+  carPicker.hidden=!isCar;
   if(isCar) {
-    byId('daily-vehicle-name').textContent=vehicleNames[challenge.model];
-    byId('daily-vehicle').querySelector('use').setAttribute('href',challenge.model==='chiron'?'#sport':'#suv');
+    carPicker.disabled=finished || Boolean(carRun);
+    for(const choice of carChoices) choice.checked=choice.value===session.model;
   }
   byId('scorecard').toggleAttribute('data-car',isCar);
   byId('result-total-label').textContent=isCar?'Final score':'Total score';
@@ -276,10 +281,13 @@ function render() {
   byId('submit').hidden=isCar;
   byId('view-controls').hidden=isCar || session.attempts.length===0;
   byId('new-practice').hidden=mode!=='practice';
+  byId('scorecard').hidden=mode==='practice';
   colorChip('target-swatch','target-hex',challenge.hex);
   colorChip('mix-swatch','mix-hex',hex);
   byId('drop-count').textContent=`${count}/${maxDrops} drops`;
   byId('undo').disabled=byId('clear').disabled=!count || finished || Boolean(carRun);
+  byId('daily-home').hidden=mode!=='color' || session.attempts.length===0;
+  byId('open-leaderboard').hidden=!onGameSite || mode!=='color' || !finished;
   const clearLabel=isCar?'Empty spray cup':'Empty mixing deck';
   byId('clear').title=clearLabel;
   byId('clear').setAttribute('aria-label',clearLabel);
@@ -299,7 +307,7 @@ function render() {
     button.setAttribute('aria-label',`Add ${pigments[i].full}, ${session.recipe[i]} drops added`);
   });
   syncPaint();
-  renderAttempts();
+  if(mode!=='practice') renderAttempts();
 }
 
 function resetMotion() {
@@ -315,7 +323,7 @@ function start(nextMode) {
   studio?.cancelCarEffects();
   carRun=null;
   mode=nextMode;
-  challenge=getChallenge(mode,mode==='practice' ? practiceKey : today());
+  challenge=getChallenge(mode,mode==='practice' ? practiceIndex : today());
   load(mode==='practice' ? practiceSession : readSave(key()));
   selected=session.attempts.length ? session.attempts.length-1 : null;
   if(mode==='car') {
@@ -328,7 +336,7 @@ function start(nextMode) {
   else show('mix');
   document.querySelector(`#modes input[value="${mode}"]`).checked=true;
   feedback(session.attempts.length===attemptLimit() ? 'Challenge complete.' :
-    mode==='car' ? 'Study the target finish, then add pigment to the spray cup.' : session.mixed ? mixedFeedback() : 'Add paint to begin.');
+    mode==='car' ? 'Choose a vehicle, then add pigment to the spray cup.' : session.mixed ? mixedFeedback() : 'Add paint to begin.');
   byId('share-fallback').hidden=true;
   render();
 }
@@ -397,11 +405,11 @@ function autoStir() {
 function startCarCoating() {
   if(!countDrops(session.recipe) || carRun || session.attempts.length) return;
   if(studio && !studio.carReady()) {
-    studio.selectCar(challenge.model);
-    feedback('Wait until the featured vehicle is ready.');
+    studio.selectCar(session.model);
+    feedback('Wait until your selected vehicle is ready.');
     return;
   }
-  const run={key:key(),recipe:[...session.recipe]};
+  const run={key:key(),recipe:[...session.recipe],model:session.model};
   carRun=run;
   render();
   byId('studio').scrollIntoView({block:'nearest',behavior:prefersStill.matches?'instant':'smooth'});
@@ -410,7 +418,7 @@ function startCarCoating() {
   const active=()=>carRun===run && key()===run.key;
   const commit=()=>{
     if(!active()) return;
-    const saved=replaySession(readSave(run.key),challenge.hex,'car');
+    const saved=restoreSession(readSave(run.key));
     if(saved.attempts.length) {
       session=saved;
       presentCarResult();
@@ -418,7 +426,7 @@ function startCarCoating() {
       render();
       return;
     }
-    const submitted=replaySession({recipe:run.recipe,attempts:[run.recipe],mixed:true},challenge.hex,'car');
+    const submitted=restoreSession({recipe:run.recipe,attempts:[run.recipe],model:run.model});
     session=submitted;
     progress=1;
     syncPaint();
@@ -497,13 +505,21 @@ byId('modes').addEventListener('change',event=>{
   history.replaceState(null,'',`#${event.target.value}`);
   start(event.target.value);
 });
+carPicker.addEventListener('change',event=>{
+  const model=event.target.value;
+  if(mode!=='car' || carRun || session.attempts.length || !isCarModel(model)) return;
+  session.model=model;
+  show('car');
+  save();
+  render();
+});
 window.addEventListener('hashchange',()=>{
   const requested=location.hash.slice(1);
   if(allowedModes.includes(requested) && mode!==requested) start(requested);
 });
 window.addEventListener('storage',event=>{
   if(mode==='practice' || event.key!==key() || !event.newValue) return;
-  const incoming=replaySession(readSave(key()),challenge.hex,mode);
+  const incoming=restoreSession(readSave(key()));
   if(incoming.attempts.length<=session.attempts.length) return;
   if(mode==='car') {
     resetMotion();
@@ -530,11 +546,13 @@ byId('review-cards').addEventListener('click',()=>{
 });
 byId('orbit-left').addEventListener('click',()=>studio?.rotate(-.38,!prefersStill.matches));
 byId('orbit-right').addEventListener('click',()=>studio?.rotate(.38,!prefersStill.matches));
-byId('new-practice').addEventListener('click',()=>{
-  practiceKey=crypto.randomUUID?.()??String(Math.random()).slice(2);
+function nextPracticeColor() {
+  practiceIndex=(practiceIndex + 1) % practiceColorCount;
   practiceSession=null;
   start('practice');
-});
+  feedback(`Practice target: ${challenge.name}.`);
+}
+byId('new-practice').addEventListener('click',nextPracticeColor);
 byId('undo').addEventListener('click',()=>edit(()=>{
   session.recipe=[...session.recipe];
   const last=undoStack.pop();
@@ -553,6 +571,10 @@ byId('mixing-tools').addEventListener('change', event => {
 });
 byId('submit').addEventListener('click',async()=>{
   if(mode==='car' || submitting) return;
+  if(mode==='practice') {
+    if(session.mixed) feedback(`Score: ${grade(challenge.hex,mixPaint(session.recipe)).score}/100`);
+    return;
+  }
   const currentKey=key();
   const candidate=[...session.recipe];
   let scored=false;
