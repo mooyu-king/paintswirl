@@ -238,19 +238,20 @@ p, dd { color: var(--muted); line-height: 1.63; }
 .leaderboard-controls button:disabled { opacity: .55; cursor: default; }
 .leaderboard-podium { display: flex; align-items: end; justify-content: center; gap: clamp(5px, 2vw, 20px); list-style: none; padding: 0; margin: 0 0 18px; }
 .leaderboard-podium li {
-  --medal: #b5c7eb; --step: 142px; order: 1;
+  --medal: #b5c7eb; --step: 156px; order: 1;
   flex: 1 1 0; min-width: 0; max-width: 300px; min-height: var(--step);
-  display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 9px;
+  display: grid; grid-template-rows: 34px auto minmax(2.1rem, auto);
+  justify-items: center; align-content: end; gap: 9px;
   padding: 14px 5px; border: 1px solid var(--medal); border-radius: 13px 13px 4px 4px;
   background: linear-gradient(175deg, var(--surface), var(--raised)); text-align: center;
 }
-.leaderboard-podium li[value="1"] { --medal: #ffd180; --step: 174px; order: 2; }
-.leaderboard-podium li[value="3"] { --medal: #efb79d; --step: 126px; order: 3; }
+.leaderboard-podium li[value="1"] { --medal: #ffd180; --step: 180px; order: 2; }
+.leaderboard-podium li[value="3"] { --medal: #efb79d; --step: 136px; order: 3; }
 .podium-medal { display: grid; place-items: center; min-width: 34px; min-height: 34px; background: var(--medal); color: #16191e; border-radius: 50%; font-weight: 800; }
 .podium-name { overflow-wrap: anywhere; font-size: .85rem; }
 .podium-score { color: var(--medal); font-size: clamp(1.22rem, 3vw, 1.85rem); font-variant-numeric: tabular-nums; }
 .leaderboard-table { width: 100%; border-collapse: collapse; color: var(--muted); text-align: left; }
-.leaderboard-podium[hidden], .leaderboard-table[hidden] { display: none; }
+.leaderboard-table[hidden] { display: none; }
 .leaderboard-table th, .leaderboard-table td { padding: 9px 11px; border-bottom: 1px solid var(--line); }
 .leaderboard-table th { background: var(--surface); color: var(--text); }
 .leaderboard-table tbody tr:nth-child(even) { background: var(--surface); }

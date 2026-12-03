@@ -287,7 +287,7 @@ function render() {
   byId('drop-count').textContent=`${count}/${maxDrops} drops`;
   byId('undo').disabled=byId('clear').disabled=!count || finished || Boolean(carRun);
   byId('daily-home').hidden=mode!=='color' || session.attempts.length===0;
-  byId('open-leaderboard').hidden=!onGameSite || mode!=='color' || !finished;
+  byId('open-leaderboard').hidden=!onGameSite || mode!=='color' || session.attempts.length===0;
   const clearLabel=isCar?'Empty spray cup':'Empty mixing deck';
   byId('clear').title=clearLabel;
   byId('clear').setAttribute('aria-label',clearLabel);

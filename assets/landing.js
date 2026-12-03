@@ -75,49 +75,44 @@ if (frame) {
 const standings = document.querySelector("#leaderboard");
 if (standings) {
   const status = standings.querySelector("#leaderboard-status");
-  const podium = standings.querySelector("#leaderboard-podium");
+  const podiumPlaces = standings.querySelectorAll("#leaderboard-podium li");
   const table = standings.querySelector("#leaderboard-table");
   const submit = standings.querySelector("#leaderboard-submit");
   const endpoint = "/api/daily-leaderboard";
   const resultKey = date => `chroma-garage:v1:color:${date}`;
   const visitorKey = "paintswirl:leaderboard-participant";
-  const postedKey = "paintswirl:leaderboard-last-post";
   let day;
 
   function savedValue(key) {
     try { return localStorage.getItem(key); }
     catch { return null; }
   }
+  function savedAttempts() {
+    if (!day) return [];
+    try {
+      const attempts = JSON.parse(savedValue(resultKey(day)))?.attempts;
+      return Array.isArray(attempts) ? attempts : [];
+    } catch { return []; }
+  }
   function refreshSubmit() {
-    let attempts;
-    try { attempts = JSON.parse(savedValue(resultKey(day)))?.attempts; }
-    catch { attempts = null; }
-    submit.hidden = !day || attempts?.length !== 3 || !globalThis.crypto?.randomUUID || savedValue(postedKey) === day;
+    submit.hidden = !savedAttempts().length || !globalThis.crypto?.randomUUID;
   }
   function renderBoard(entries) {
-    const best = entries.slice(0, 3);
-    const rest = entries.slice(3, 100);
+    const rest = entries.slice(podiumPlaces.length, 100);
     const format = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
-    podium.replaceChildren(...best.map(({ rank, label, score }) => {
-      const card = document.createElement("li");
-      card.value = rank;
-      for (const [className, value] of [
-        ["podium-medal", rank], ["podium-name", label], ["podium-score", format.format(score)],
-      ]) {
-        const item = document.createElement("span");
-        item.className = className;
-        item.textContent = value;
-        card.append(item);
-      }
-      return card;
-    }));
+    podiumPlaces.forEach((place, index) => {
+      const result = entries[index];
+      const score = place.querySelector(".podium-score");
+      place.querySelector(".podium-name").textContent = result?.label ?? "No score yet";
+      score.textContent = result ? format.format(result.score) : "";
+      score.hidden = !result;
+    });
     const rows = table.tBodies[0];
     rows.replaceChildren();
     for (const { rank, label, score } of rest) {
       const row = rows.insertRow();
       for (const value of [rank, label, format.format(score)]) row.insertCell().textContent = value;
     }
-    podium.hidden = best.length === 0;
     table.hidden = rest.length === 0;
   }
   async function loadBoard(options) {
@@ -136,7 +131,7 @@ if (standings) {
     submit.disabled = true;
     try {
       const roundDay = day;
-      const { attempts } = JSON.parse(savedValue(resultKey(roundDay)));
+      const attempts = savedAttempts();
       const participant = savedValue(visitorKey) ?? crypto.randomUUID();
       localStorage.setItem(visitorKey, participant);
       await loadBoard({
@@ -144,9 +139,7 @@ if (standings) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ day: roundDay, participant, attempts }),
       });
-      localStorage.setItem(postedKey, roundDay);
-      refreshSubmit();
-      status.textContent = `Score submitted for ${roundDay} UTC.`;
+      status.textContent = `Daily score synced for ${roundDay} UTC.`;
     } catch (error) {
       status.textContent = error.message;
       if (new Date().toISOString().slice(0, 10) !== day) refreshBoard();
@@ -163,7 +156,7 @@ if (standings) {
     });
   }
   window.addEventListener("storage", event => {
-    if (event.key === resultKey(day) || event.key === postedKey) refreshSubmit();
+    if (event.key === resultKey(day)) refreshSubmit();
   });
   window.addEventListener("pageshow", event => {
     if (event.persisted) refreshBoard();

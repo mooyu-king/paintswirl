@@ -2,7 +2,9 @@ import { getChallenge, maxAttempts, replaySession, today } from "./pigments.js";
 
 export const leaderboardPath = "/api/daily-leaderboard";
 const writeScore = `INSERT INTO daily_scores (day, participant, label, score, completed_at)
-  VALUES (?, ?, ?, ?, ?) ON CONFLICT (day, participant) DO NOTHING`;
+  VALUES (?, ?, ?, ?, ?) ON CONFLICT (day, participant) DO UPDATE SET
+    score = excluded.score, completed_at = excluded.completed_at
+  WHERE excluded.score > daily_scores.score`;
 const readStandings = `SELECT label, score FROM daily_scores WHERE day = ?
   ORDER BY score DESC, completed_at ASC, participant ASC LIMIT 100`;
 const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -36,7 +38,7 @@ export async function dailyLeaderboard(request, db, now = new Date()) {
   try {
     if (request.method === "POST") {
       if (request.headers.get("Origin") !== new URL(request.url).origin) {
-        return json({ error: "Submit from the Daily game page." }, 403);
+        return json({ error: "Submit from the Daily leaderboard page." }, 403);
       }
       const body = await readSubmission(request);
       if (typeof body?.participant !== "string" ||
@@ -45,9 +47,9 @@ export async function dailyLeaderboard(request, db, now = new Date()) {
       }
       if (body.day !== day) return json({ error: "The Daily color has changed. Play the new round first." }, 409);
       const { attempts } = replaySession({ attempts: body.attempts }, getChallenge("color", day).hex);
-      if (!Array.isArray(body.attempts) || body.attempts.length !== maxAttempts ||
-          attempts.length !== maxAttempts || new Set(attempts.map(({ hex }) => hex)).size !== maxAttempts) {
-        return json({ error: "Complete three different Daily mixes before submitting." }, 400);
+      if (!Array.isArray(body.attempts) || attempts.length === 0 ||
+          attempts.length !== body.attempts.length || new Set(attempts.map(({ hex }) => hex)).size !== attempts.length) {
+        return json({ error: `Submit one to ${maxAttempts} different scored Daily mixes.` }, 400);
       }
       const bytes = new TextEncoder().encode(`${day}:${body.participant}`);
       const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));

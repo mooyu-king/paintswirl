@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101215">
   <title>Daily Leaderboard | Paint Swirl Game</title>
-  <meta name="description" content="See today’s Paint Swirl Daily podium and top 100 submitted scores. Complete the Daily color challenge to submit a total out of 300.">
+  <meta name="description" content="See today’s Paint Swirl Daily podium and top 100 submitted scores. Submit after your first scored mix and update your total as you play.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://paintswirlgame.xyz/leaderboard/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paint Swirl Game">
   <meta property="og:title" content="Daily Leaderboard | Paint Swirl Game">
-  <meta property="og:description" content="See today’s Paint Swirl Daily podium and top 100 submitted scores. Complete the Daily color challenge to submit a total out of 300.">
+  <meta property="og:description" content="See today’s Paint Swirl Daily podium and top 100 submitted scores. Submit after your first scored mix and update your total as you play.">
   <meta property="og:url" content="https://paintswirlgame.xyz/leaderboard/">
   <meta property="og:image" content="https://paintswirlgame.xyz/assets/paintswirlgame-daily-cover.webp">
   <meta property="og:image:alt" content="A mixing bowl with colorful pigments and a palette knife">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Daily Leaderboard | Paint Swirl Game">
-  <meta name="twitter:description" content="See today’s Paint Swirl Daily podium and top 100 submitted scores. Complete the Daily color challenge to submit a total out of 300.">
+  <meta name="twitter:description" content="See today’s Paint Swirl Daily podium and top 100 submitted scores. Submit after your first scored mix and update your total as you play.">
   <meta name="twitter:image" content="https://paintswirlgame.xyz/assets/paintswirlgame-daily-cover.webp">
   <meta name="twitter:image:alt" content="A mixing bowl with colorful pigments and a palette knife">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/landing.css?v=9">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Daily Leaderboard","url":"https://paintswirlgame.xyz/leaderboard/","description":"See today’s Paint Swirl Daily podium and top 100 submitted scores. Complete the Daily color challenge to submit a total out of 300."}</script>
-  <script src="/assets/landing.js?v=6" defer></script>
+  <link rel="stylesheet" href="/assets/landing.css?v=10">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Daily Leaderboard","url":"https://paintswirlgame.xyz/leaderboard/","description":"See today’s Paint Swirl Daily podium and top 100 submitted scores. Submit after your first scored mix and update your total as you play."}</script>
+  <script src="/assets/landing.js?v=8" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
   <header class="intro detail-intro">
     <div>
       <h1 id="leaderboard-title">Daily <em>Leaderboard</em></h1>
-      <p>See the top scores for today’s Daily color challenge. Three scored mixes make a total out of 300. Tied scores are listed in submission order.</p>
+      <p>See today’s Daily color scores. Submit after your first scored mix and update your total as you play. Tied scores are listed in the order they reached that total.</p>
     </div>
     <nav class="page-jumps" aria-label="Daily challenge links">
       <a href="/paint-swirl-daily-game/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play-triangle"></use></svg>Play Daily</a>
@@ -58,13 +58,17 @@
       <p id="leaderboard-status" role="status">Live standings load when the leaderboard service is available.</p>
       <button id="leaderboard-submit" type="button" hidden>Submit Daily score</button>
     </div>
-    <ol id="leaderboard-podium" class="leaderboard-podium" aria-label="Top three players" hidden></ol>
+    <ol id="leaderboard-podium" class="leaderboard-podium" role="list" aria-label="Top three podium places">
+      <li value="1"><span class="podium-medal"><span class="visually-hidden">Rank </span>1</span><span class="podium-name">No score yet</span><span class="podium-score" hidden></span></li>
+      <li value="2"><span class="podium-medal"><span class="visually-hidden">Rank </span>2</span><span class="podium-name">No score yet</span><span class="podium-score" hidden></span></li>
+      <li value="3"><span class="podium-medal"><span class="visually-hidden">Rank </span>3</span><span class="podium-name">No score yet</span><span class="podium-score" hidden></span></li>
+    </ol>
     <table id="leaderboard-table" class="leaderboard-table" hidden>
       <caption class="visually-hidden">Daily challenge standings from fourth place</caption>
       <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Score / 300</th></tr></thead>
       <tbody></tbody>
     </table>
-    <p>Finish today’s three Daily mixes in this browser to submit your score. The leaderboard resets when the target changes at midnight UTC.</p>
+    <p>Use Submit Daily score after scoring a mix in this browser. You can submit again after scoring another mix to update the same entry. The leaderboard resets at midnight UTC.</p>
   </section>
 </main>
 
