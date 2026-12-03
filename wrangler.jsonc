@@ -2,6 +2,13 @@
   "name": "paintswirl",
   "compatibility_date": "2026-12-02",
   "main": "_server/worker.mjs",
+  "d1_databases": [
+    {
+      "binding": "DAILY_SCORES",
+      "database_name": "paintswirl-daily-scores",
+      "database_id": "681e8e98-a724-41cb-a038-eaaef45e7953"
+    }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

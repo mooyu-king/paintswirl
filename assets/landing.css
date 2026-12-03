@@ -233,9 +233,26 @@ p, dd { color: var(--muted); line-height: 1.63; }
 .leaderboard-page .page-jumps { flex: 0 0 auto; margin: 0; }
 .leaderboard-page .daily-board { margin-top: 0; }
 .leaderboard-page .daily-board > p { margin-top: 16px; }
-.leaderboard-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-block: 10px 18px; }
-.leaderboard-controls button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--daily); border-radius: 9px; background: var(--surface); color: var(--text); cursor: pointer; }
-.leaderboard-controls button:disabled { opacity: .55; cursor: default; }
+.leaderboard-controls { display: grid; gap: 12px; margin-block: 10px 22px; }
+#leaderboard-submit {
+  justify-self: center; min-height: 52px; max-width: 100%; padding: 10px 22px;
+  align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid #ffdbad; border-radius: 11px;
+  background: var(--daily); color: #2a1708; box-shadow: 0 3px 16px #ffc0843b;
+  font: inherit; font-weight: 780; cursor: pointer;
+}
+#leaderboard-submit:not([hidden]) { display: inline-flex; }
+#leaderboard-submit:not(:disabled):hover { background: #ffcf9f; }
+#leaderboard-submit:disabled { opacity: .65; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  #leaderboard-submit:not([hidden]) { animation: score-submit-bounce 2s ease-in-out 3; }
+  #leaderboard-submit:is(:disabled, :hover, :focus-visible) { animation-play-state: paused; }
+}
+@keyframes score-submit-bounce {
+  0%, 20%, 40%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-5px); }
+  29% { transform: translateY(-2px); }
+}
 .leaderboard-podium { display: flex; align-items: end; justify-content: center; gap: clamp(5px, 2vw, 20px); list-style: none; padding: 0; margin: 0 0 18px; }
 .leaderboard-podium li {
   --medal: #b5c7eb; --step: 156px; order: 1;
