@@ -229,6 +229,44 @@ p, dd { color: var(--muted); line-height: 1.63; }
 .garage-gallery figcaption, .garage-credits { text-align: justify; text-align-last: start; }
 .faq summary:not(:has(svg))::after { content: ""; width: 8px; height: 8px; margin-right: 3px; border-right: 2px solid var(--accent, var(--daily)); border-bottom: 2px solid var(--accent, var(--daily)); rotate: 45deg; }
 .faq details[open] summary:not(:has(svg))::after { rotate: 225deg; }
+.game-page .intro {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 39vw, 458px);
+  align-items: center; gap: 18px; padding: clamp(15px, 2.5vw, 26px) 0 12px;
+}
+.game-page .intro h1 { font-size: clamp(1.86rem, 3.7vw, 3.4rem); }
+.game-page .intro p { margin-top: 5px; }
+.game-player { margin-bottom: 20px; }
+.game-modes {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 16px); min-width: 0;
+}
+.game-modes a {
+  --mode-accent: var(--daily);
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: clamp(56px, 5.45vw, 70px); overflow: hidden;
+  color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); text-decoration: none; font-weight: 700; transition: border-color .16s;
+}
+.game-modes a[data-game-mode="car"] { --mode-accent: var(--car); }
+.game-modes a[data-game-mode="practice"] { --mode-accent: #cfbbf7; }
+.game-modes a:hover, .game-modes a[aria-current="true"] { border-color: var(--mode-accent); }
+.game-modes a[aria-current="true"] .game-mode-label { color: var(--mode-accent); box-shadow: inset 0 -2px var(--mode-accent); }
+.game-modes img, .game-mode-label { grid-area: 1 / 1; }
+.game-modes img { width: 100%; height: 100%; object-fit: cover; background: var(--raised); }
+.game-mode-label {
+  display: flex; justify-content: center; align-items: end; gap: 6px;
+  padding: 7px 4px; font-size: .91rem; line-height: 1.2;
+  background: linear-gradient(transparent 14%, rgb(12 15 19 / 75%) 64%, rgb(12 15 19 / 96%));
+}
+.game-mode-label .icon { color: var(--mode-accent); }
+.game-hints { margin: 0 0 8px; font-size: .91rem; }
+.game-hints p { text-align: justify; text-align-last: start; }
+.game-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--bg); }
+.game-frame + .inline-link { font-size: .88rem; }
+@media (max-width: 900px) {
+  .game-page .intro { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .game-modes { width: min(100%, 458px); }
+}
 @media (max-width: 780px) {
   .shell { width: calc(100% - 36px); }
   .header-inner { gap: 2px 12px; padding-block: 5px; grid-template-columns: minmax(0, 1fr) auto; }
@@ -238,6 +276,7 @@ p, dd { color: var(--muted); line-height: 1.63; }
   .mode-body { gap: 9px; }
 }
 @media (max-width: 620px) {
+  .game-mode-label { gap: 4px; font-size: .83rem; }
   .overview-feature, .overview-examples { grid-template-columns: 1fr; }
   .garage-options label, .page-jumps a { font-size: .86rem; }
   .intro { display: grid; gap: 7px; padding-bottom: 15px; }

@@ -20,9 +20,9 @@
   <meta name="twitter:description" content="Explore the Paint Swirl Daily Game. Study a shared target, blend six pigments, learn how color scores work, and see the daily leaderboard status.">
   <meta name="twitter:image" content="https://paintswirlgame.xyz/assets/paintswirlgame-daily-cover.webp">
   <meta name="twitter:image:alt" content="A mixing bowl with colorful pigments and a palette knife">
-  <link rel="stylesheet" href="/assets/landing.css?v=3">
+  <link rel="stylesheet" href="/assets/landing.css?v=6">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Paint Swirl Daily Game","url":"https://paintswirlgame.xyz/paint-swirl-daily-game/","description":"Explore the Paint Swirl Daily Game. Study a shared target, blend six pigments, learn how color scores work, and see the daily leaderboard status."}</script>
-  <script src="/assets/landing.js" defer></script>
+  <script src="/assets/landing.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -41,10 +41,27 @@
     </div>
   </details>
 </div></header>
-  <main id="main" class="shell detail-page daily-section">
+  <main id="main" class="shell detail-page daily-section game-page">
   <section class="intro detail-intro" aria-labelledby="daily-page-title">
-    <div><h1 id="daily-page-title">Paint Swirl <em>Daily Game</em></h1><p>Mix paint to match a shared daily swatch. Learn how each shade scores and compare results on the Daily leaderboard when it opens.</p></div>
-    <p class="status"><span aria-hidden="true"></span> Game in development</p>
+    <div><h1 id="daily-page-title">Paint Swirl <em>Daily Game</em></h1><p>Mix paint to match the daily swatch. Use three scored attempts to get closer.</p></div>
+    <nav class="game-modes" aria-label="Game modes">
+      <a href="/play/#color" target="swirl-game" data-game-mode="color" aria-current="true">
+        <img src="/assets/paintswirlgame-mode-daily.webp" alt="" width="384" height="216" decoding="async">
+        <span class="game-mode-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#calendar"></use></svg><span>Daily</span></span>
+      </a>
+      <a href="/play/#car" target="swirl-game" data-game-mode="car">
+        <img src="/assets/paintswirlgame-mode-car.webp" alt="" width="384" height="216" decoding="async">
+        <span class="game-mode-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg><span>Car</span></span>
+      </a>
+      <a href="/play/#practice" target="swirl-game" data-game-mode="practice">
+        <img src="/assets/paintswirlgame-mode-practice.webp" alt="" width="384" height="216" decoding="async">
+        <span class="game-mode-label"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#practice"></use></svg><span>Practice</span></span>
+      </a></nav>
+  </section>
+  <section class="game-player" id="play" aria-label="Play Paint Swirl Game">
+    <div class="game-hints" id="game-instructions" aria-live="polite"><p data-game-hint="color">Pick a pigment. Drag across the dish or use Mix, then select Score. You get three attempts.</p><p data-game-hint="car" hidden>Add pigments to the spray cup, then select Mix &amp; Spray. You get one daily coat.</p><p data-game-hint="practice" hidden>Mix and score at your own pace. Choose a new target whenever you like.</p></div>
+    <iframe class="game-frame" name="swirl-game" src="/play/#color" title="Paint Swirl Game player" aria-describedby="game-instructions" loading="eager" allow="clipboard-write"></iframe>
+    <a class="inline-link" href="/play/#color" data-game-direct>Open the game on its own</a>
   </section>
   <nav class="page-jumps" aria-label="Daily page shortcuts">
     <a href="#daily"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>How to play</a>
@@ -53,7 +70,7 @@
   <section class="rankings daily-board" id="leaderboard" aria-labelledby="leaderboard-title">
     <header class="section-heading">
       <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#trophy"></use></svg></span>
-      <div><h2 id="leaderboard-title">Daily leaderboard</h2><p>Compare scores for the same date and target. The closer the paint, the higher the score out of 100.</p></div>
+      <div><h2 id="leaderboard-title">Daily leaderboard</h2><p>Each attempt scores up to 100, and your three attempts make a daily total out of 300. Scores in the game are saved on your device.</p></div>
     </header>
     <a class="inline-link" href="#scoring">How Daily scores are calculated</a>
     <table class="leaderboard-table">
@@ -134,7 +151,7 @@
     <h3>Judge the lightness</h3>
     <p>Two paint samples can have the same hue and differ in brightness. Compare the light and dark impression separately. Adding white can lighten a blend, though it can also change how vivid it appears. Black has a strong effect, so a small part is easier to manage when you want to make a near match darker.</p>
     <h3>Look again after it blends</h3>
-    <p>Once the streaks disappear, see whether the final paint is more muted than the target. Concentrated pigments can move a recipe sharply even at a low ratio. When the bowl is close, make a single deliberate change and check the result. A paint recipe is easier to repeat if you know exactly which part you changed.</p>
+    <p>Once the streaks disappear, see whether the final paint is more muted than the target. Concentrated paint pigments can move a recipe sharply even at a low ratio. When the bowl is close, make a single deliberate change and check the result. A paint recipe is easier to repeat if you know exactly which part you changed.</p>
   </section>
   <section class="reading-guide">
     <h2>Make each attempt useful</h2>
@@ -149,7 +166,7 @@
   </section>
   <section id="faq" class="faq" aria-labelledby="faq-title">
     <header class="section-heading"><div><h2 id="faq-title">Daily game FAQ</h2></div></header>
-    <details><summary>Can I play the Daily Game right now?</summary><p>The game is in development. The illustrated guide and leaderboard status are available on this page.</p></details>
+    <details><summary>Can I play the Daily Game right now?</summary><p>Yes. The <a href="#play">player above</a> opens directly in Daily. Pick a pigment to start your first mix.</p></details>
     <details><summary>What am I trying to match?</summary><p>A single shared color swatch for the daily challenge. Match it by mixing the available pigments.</p></details>
     <details><summary>Do players get the same target?</summary><p>Daily is designed around one common target per date. The prototype uses UTC for its date.</p></details>
     <details><summary>What earns a score of 100?</summary><p>In the prototype, 100 is reserved for an exact match to the target color.</p></details>
@@ -157,7 +174,7 @@
     <details><summary>Why is the leaderboard empty?</summary><p>Score submissions are in development. The board has no real player results yet.</p></details>
     <details><summary>Where can I see the paint on a vehicle?</summary><p>Open the <a href="/paint-swirl-car-game/">Car Game</a> for the garage and spray booth guide.</p></details>
   </section>
-  <nav class="mode-grid" aria-label="Game modes">
+  <nav class="mode-grid" aria-label="Game guides">
     <a class="mode-card daily-card" href="/paint-swirl-daily-game/" aria-current="page">
       <img class="mode-cover" src="/assets/paintswirlgame-daily-cover.webp" alt="A mixing bowl with colorful pigments and a palette knife" width="763" height="507" loading="lazy">
       <div class="mode-body">
@@ -170,7 +187,7 @@
       <img class="mode-cover" src="/assets/paintswirlgame-booth.webp" alt="Concept illustration of a green sports car in a paint booth" width="763" height="507" loading="lazy">
       <div class="mode-body">
         <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg></span>
-        <div><h2>Car</h2><p>Choose a vehicle, mix a custom shade, and see it on the bodywork.</p></div>
+        <div><h2>Car</h2><p>Match the featured vehicle in one daily spray and compare both finishes.</p></div>
         <span class="mode-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"></use></svg></span>
       </div>
     </a></nav>
@@ -178,7 +195,7 @@
 
   <footer class="site-footer"><div class="shell">
   <div class="footer-main">
-    <div class="footer-brand"><a class="brand" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Paint Swirl Game</a><p>A browser workshop for color mixing and car paint. Currently in development.</p></div>
+    <div class="footer-brand"><a class="brand" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#droplet"></use></svg>Paint Swirl Game</a><p>A browser game for daily color matching and car paint.</p></div>
     <div class="footer-links">
       <nav aria-label="Explore"><h2>Explore</h2><a href="/paint-swirl-daily-game/">Daily challenge</a><a href="/paint-swirl-car-game/">Car paint challenge</a><a href="/paint-swirl-daily-game/#leaderboard">Daily leaderboard</a></nav>
       <nav aria-label="Resources"><h2>Resources</h2><a href="/#how-to-play">How it works</a><a href="/paint-swirl-daily-game/#scoring">Scoring rules</a><a href="/#faq">FAQ</a></nav>

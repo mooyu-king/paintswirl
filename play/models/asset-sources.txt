@@ -1,0 +1,16 @@
+可玩原型 3D 模型来源
+
+bugatti-chiron.glb 基于 ALIEEEN 的 Free Bugatti Chiron，通过 freaxnx01 提供的轻量改编版取得。本站将网格解压为普通 GLB，保留双色分区，并在运行时单独调整清漆、轮毂、玻璃和格栅。
+原作 https://sketchfab.com/3d-models/free-bugatti-chiron-374890e62c5a44e9a739ca638b6e0a18
+改编 https://github.com/freaxnx01/game-rhyflitzer/blob/main/assets/hyper.LICENSE.md
+许可 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+mercedes-g-class.glb 基于 Lexyc16 的 Mercedes Benz G-class W263，通过 WareTrack 提供的轻量改编版取得。本站在运行时分离车漆、镀铬饰条和玻璃，并添加圆灯细节。
+原作 https://sketchfab.com/3d-models/mercedes-benz-g-class-w263-1a2a52b16cad4e618af347461817895c
+改编 https://github.com/corund207/waretrack/blob/HEAD/assets/models/CREDITS.md
+许可 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+hand-left.glb 和 hand-right.glb 来自 DigitalN8m4r3（Miodrag Sejic）为 Godot XR Tools 制作的 CC0 手模型。Frametop 将原模型转换为 GLB。本站对姿态、材质和纸卡接触做了独立调整。
+https://github.com/GodotVR/godot-xr-tools/tree/6fc5361db295c12b5e51ee5b9fee09751a4458e7/addons/godot-xr-tools/hands
+https://github.com/Frametop/frametop/tree/main/screens/assets/hands/godot
+许可原文见 GODOT-HANDS-CC0.txt。

@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, follow"><title>Play Paint Swirl Game</title><link rel="stylesheet" href="/play/style.css?v=7046957278fe"><style>#player-root{display:flow-root}.in-site-player body{background:transparent}.in-site-player .wrap{width:100%;margin-inline:0}.in-site-player .intro,.in-site-player .guide,.in-site-player .player-home{display:none}.in-site-player .workstation{box-shadow:none}.player-home{display:inline-flex;align-items:center;min-height:44px}</style><script>if(window.parent!==window)document.documentElement.classList.add('in-site-player')</script><script type="importmap">{"imports":{"/play/game.js":"/play/game.js?v=7046957278fe","/play/studio.js":"/play/studio.js?v=7046957278fe","/play/studio-props.js":"/play/studio-props.js?v=7046957278fe","/play/card-grip.js":"/play/card-grip.js?v=7046957278fe","/play/pigments.js":"/play/pigments.js?v=7046957278fe","/play/vendor/environments/RoomEnvironment.js":"/play/vendor/environments/RoomEnvironment.js?v=7046957278fe","/play/vendor/loaders/GLTFLoader.js":"/play/vendor/loaders/GLTFLoader.js?v=7046957278fe","/play/vendor/spectral.cjs":"/play/vendor/spectral.js?v=7046957278fe","/play/vendor/three.core.min.js":"/play/vendor/three.core.min.js?v=7046957278fe","/play/vendor/three.module.min.js":"/play/vendor/three.module.min.js?v=7046957278fe","/play/vendor/utils/BufferGeometryUtils.js":"/play/vendor/utils/BufferGeometryUtils.js?v=7046957278fe","three":"/play/vendor/three.module.min.js?v=7046957278fe"}}</script><script type="module" src="/play/game.js?v=7046957278fe"></script></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="droplet" viewBox="0 0 24 24">
+    <path d="M12 3.2c-1.9 2.7-6.7 7-6.7 11.1a6.7 6.7 0 0 0 13.4 0c0-4.1-4.8-8.4-6.7-11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M8.4 14a3.7 3.7 0 0 0 3.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="car" viewBox="0 0 24 24">
+    <path d="m5 11 1.8-4.5A2 2 0 0 1 8.6 5h6.8a2 2 0 0 1 1.8 1.5L19 11M5 11h14l1.7 1.8V18H3.3v-5.2ZM6 18v2m12-2v2M6.5 14.4h2m7 0h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="target" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+  </symbol>
+  <symbol id="pipette" viewBox="0 0 24 24">
+    <path d="m14 6 4 4-7.2 7.2a3 3 0 0 1-1.4.8L5 19l1-4.4a3 3 0 0 1 .8-1.4L14 6Zm0 0 1.8-1.8a2 2 0 0 1 2.8 0l1.2 1.2a2 2 0 0 1 0 2.8L18 10M5 19l-2 2m9.5-13.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mix" viewBox="0 0 24 24">
+    <path d="M3 13h18a9 7.5 0 0 1-18 0Zm2.5 0a6 2.7 0 0 1 12 0m-7.5-2 6.5-7M17 4l1.8-1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="spray" viewBox="0 0 24 24">
+    <path d="M3 10h11v5H9l-1 6H5l.8-6H3Zm3-6h6v6m4 1 2-1.5m-2 4h3m-3 2 2 2m2-8 1-.5m0 4h1m-2 4.5 1 .5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="trophy" viewBox="0 0 24 24">
+    <path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4m-4 3v4m-4 1h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="help" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M9.3 9a2.7 2.7 0 1 1 4.4 2.1c-1.1.9-1.7 1.4-1.7 2.9m0 2.8v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="chevron" viewBox="0 0 24 24">
+    <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24">
+    <path d="M6 3v4m12-4v4M3.5 9h17M5 5h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 21H5a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 5 5Zm5 9 1.5 1.5 3-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="practice" viewBox="0 0 24 24">
+    <path d="M20.4 12a3.9 3.9 0 0 1-6.9 2.4L9.3 9.6a3.9 3.9 0 1 0 0 4.8l4.2-4.8a3.9 3.9 0 0 1 6.9 2.4Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="booth" viewBox="0 0 24 24">
+    <path d="M3.5 21V4h17v17M6 8h12m-9 6 1.2-2.5h3.6L15 14m-6 0h6l1.4 1.5V19H7.6v-3.5ZM9.6 19v1.5m4.8-1.5v1.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cards" viewBox="0 0 24 24">
+    <path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h9A1.5 1.5 0 0 1 20 4.5v11a1.5 1.5 0 0 1-1.5 1.5H17M5.5 7h10A1.5 1.5 0 0 1 17 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 19.5v-11A1.5 1.5 0 0 1 5.5 7ZM7 10h7v7H7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="swatch-compare" viewBox="0 0 24 24">
+    <rect x="2" y="5" width="9" height="14" rx="2" fill="currentColor" opacity=".9"/>
+    <rect x="13" y="5" width="9" height="14" rx="2" fill="currentColor" opacity=".66"/>
+    <path d="M4 8h5v6H4zM15 8h5v6h-5z" fill="#6d4938"/>
+    <path d="M4.4 8.4h4.2m6.8 0h4.2" fill="none" stroke="#fff1cd" stroke-opacity=".76" stroke-width=".7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="rotate-left" viewBox="0 0 24 24">
+    <path d="M4.5 6v5h5m-4.5 0a7.3 7.3 0 1 1 1.8 6.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="rotate-right" viewBox="0 0 24 24">
+    <path d="M19.5 6v5h-5m4.5 0a7.3 7.3 0 1 0-1.8 6.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sedan" viewBox="0 0 24 24">
+    <path d="M3 15.5v-2.8l3.2-1 3.1-3.4H16l3.1 3.5 1.9.8v2.9h-2.5m-4.2 0h-4.6m-4.2 0H3m6.7 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Zm8.8 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sport" viewBox="0 0 24 24">
+    <path d="M2.8 15.5v-2l5-1.5 2.6-2.7h4.7l3.3 2.1 2.8 1.1v3h-2.7m-4.2 0h-4.6m-4.2 0H2.8m6.9 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Zm8.8 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="suv" viewBox="0 0 24 24">
+    <path d="M3 15.5v-5l2.6-.6L7.5 6H17l2.4 3.4 1.6 1.4v4.7h-2.5m-4.2 0H9.7m-4.2 0H3m6.7 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0Zm8.8 0a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0ZM8 9.5h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="knife" viewBox="0 0 24 24">
+    <path d="m14.5 9.5 1.7 1.7-3 3-.4 2.2L5 20l-1-1 3.6-7.8 2.2-.4L13 7.6m0 0 4-4a2.3 2.3 0 0 1 3.3 3.3l-4.1 4.3Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="stick" viewBox="0 0 24 24">
+    <path d="m4.7 15.8 10.9-11a2.5 2.5 0 0 1 3.5 3.6l-11 10.9a2.5 2.5 0 0 1-3.4-3.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="undo-arrow" viewBox="0 0 24 24">
+    <path d="M8 6 3.5 10.5 8 15m-4.5-4.5H15a4 4 0 0 1 0 8h-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="trash" viewBox="0 0 24 24">
+    <path d="M4.5 6.5h15m-10-3h5l1 3m-9.5 0 .8 12a2 2 0 0 0 2 2h6.4a2 2 0 0 0 2-2l.8-12m-7.5 4v6m3-6v6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24">
+    <path d="M3.5 7h2.1c5.9 0 6.9 10 12.9 10h2m-3-3 3 3-3 3m-14-3h2.1c1.2 0 2.2-.4 3-1.1m6.6-7.8c.9-.7 2-1.1 3.3-1.1h2m-3-3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24">
+    <path d="M8.5 8h10A1.5 1.5 0 0 1 20 9.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 7 19.5v-10A1.5 1.5 0 0 1 8.5 8ZM4 15V4.5A1.5 1.5 0 0 1 5.5 3H16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="play-triangle" viewBox="0 0 24 24">
+    <path d="M8 5.5 19 12 8 18.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<div id="player-root"><a class="player-home wrap" href="/">Paint Swirl Game home</a><section class="intro wrap" id="play">
+  <div><h1>Paint Swirl <em>Game</em></h1><p>A daily paint-mixing challenge. Match the color, then see it in the paint booth.</p></div>
+  <fieldset id="modes" class="modes" aria-label="Game mode">
+    <label title="Daily Color"><input type="radio" name="mode" value="color" checked><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#calendar"></use></svg><span>Daily Color</span></span></label>
+    <label title="Daily Car Paint"><input type="radio" name="mode" value="car"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#car"></use></svg><span>Daily Car Paint</span></span></label>
+    <label title="Practice"><input type="radio" name="mode" value="practice"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#practice"></use></svg><span>Practice</span></span></label>
+  </fieldset>
+</section>
+
+<main class="wrap" id="main">
+  <section class="workstation" aria-label="Paint workstation">
+    <div class="stage">
+      <canvas id="studio" aria-label="Interactive 3D mixing deck" tabindex="0"></canvas>
+      <div class="stage-top">
+        <span class="stage-label"><span></span> <b id="stage-label">Mixing deck</b></span>
+        <button id="car-score-link" class="ui-action" type="button" aria-label="View car paint score" title="View car paint score" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#trophy"></use></svg><strong id="car-stage-score"></strong></button>
+        <div id="view-controls" class="view-controls" hidden>
+          <button id="show-deck" class="ui-action icon-only" type="button" aria-label="Mixing deck" title="Mixing deck" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mix"></use></svg></button>
+          <button id="show-cards" class="ui-action icon-only" type="button" aria-label="Color cards" title="Color cards" aria-pressed="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#cards"></use></svg></button>
+        </div>
+      </div>
+      <p id="scene-status" class="scene-status" role="status" hidden></p>
+      <div id="orbit-controls" class="orbit-controls" hidden>
+        <button id="orbit-left" class="ui-action icon-only" type="button" aria-label="Rotate vehicle left" title="Rotate vehicle left"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rotate-left"></use></svg></button>
+        <button id="orbit-right" class="ui-action icon-only" type="button" aria-label="Rotate vehicle right" title="Rotate vehicle right"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rotate-right"></use></svg></button>
+      </div>
+      <p class="canvas-hint" id="canvas-hint">Tap a jar to scoop · Drag to mix</p>
+      <div id="card-labels" class="card-labels" hidden>
+        <div><span>Target</span><code id="card-target"></code></div>
+        <div><span>Your mix</span><code id="card-mix"></code></div>
+      </div>
+      <div id="car-labels" class="card-labels car-labels" hidden>
+        <div><span>Target</span><code id="car-target"></code></div>
+        <div><span>Your coat</span><code id="car-mix"></code></div>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-title"><h2 id="challenge-title">Daily Color</h2><span id="challenge-date"></span></div>
+      <div class="swatches">
+        <div><div id="target-swatch" class="swatch"></div><strong>Target</strong><code id="target-hex"></code></div>
+        <div><div id="mix-swatch" class="swatch empty"></div><strong>Your mix</strong><code id="mix-hex">—</code></div>
+      </div>
+      <p id="daily-vehicle" class="daily-vehicle" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#sport"></use></svg><strong id="daily-vehicle-name"></strong><span>One coating per day</span></p>
+      <div class="palette-heading"><h3 id="pigment-title">Pigments</h3><span id="drop-count"></span></div>
+      <div class="pigments" id="pigments"></div>
+      <fieldset class="mixing-tools vehicles" id="mixing-tools" aria-label="Mixing tool">
+        <label title="Palette knife"><input type="radio" name="mixing-tool" value="knife" checked><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#knife"></use></svg><span>Palette knife</span></span></label>
+        <label title="Mixing stick"><input type="radio" name="mixing-tool" value="stick"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#stick"></use></svg><span>Mixing stick</span></span></label>
+      </fieldset>
+      <div class="progress-line"><label for="stir-progress">Blended</label><progress id="stir-progress" max="100" value="0"></progress><span id="progress-number">0%</span></div>
+      <div class="utility-actions">
+        <button id="undo" class="ui-action icon-only" type="button" aria-label="Undo last drop" title="Undo last drop"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#undo-arrow"></use></svg></button>
+        <button id="clear" class="ui-action icon-only" type="button" aria-label="Empty mixing deck" title="Empty mixing deck"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#trash"></use></svg></button>
+      </div>
+      <div class="actions">
+        <button id="stir" class="ui-action icon-only" type="button" aria-label="Mix paint" title="Mix paint"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mix"></use></svg><span id="car-stir-text" hidden>Mix &amp; spray</span></button>
+        <button id="submit" class="ui-action" type="button" aria-label="Score mix" title="Score mix"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#trophy"></use></svg><span>Score</span></button>
+      </div>
+      <p class="feedback" id="feedback" role="status"></p>
+    </div>
+  </section>
+  <section id="scorecard" class="result" aria-labelledby="result-title">
+    <div class="result-heading">
+      <div class="result-brand"><span class="result-mark"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#droplet"></use></svg></span><div><span>Paint Swirl Game</span><h2 id="result-title" tabindex="-1">Daily results</h2></div></div>
+      <button id="new-practice" class="ui-action icon-only result-control" type="button" aria-label="New practice target" title="New practice target" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#shuffle"></use></svg></button>
+    </div>
+    <div class="result-summary">
+      <div class="result-total"><span id="result-total-label">Total score</span><div><strong id="result-total">—</strong><span id="result-maximum"> / 300</span></div></div>
+      <p id="result-status">0 of 3 attempts</p>
+    </div>
+    <ol id="attempts" class="attempts" aria-label="Attempt scores"></ol>
+    <div class="result-extra" id="result-extra" hidden>
+      <div id="match-reading" class="match-reading" aria-live="polite" aria-atomic="true">
+        <div class="match-heading">
+          <div><h3 id="match-attempt"></h3><p id="match-distance"></p></div>
+          <strong id="match-score"></strong>
+        </div>
+        <div class="flat-cards" aria-label="Exact target and submitted base colors">
+          <div><span id="flat-target" class="score-swatch" aria-hidden="true"></span><div><span>Target</span><code id="flat-target-hex"></code></div></div>
+          <div><span id="flat-mix" class="score-swatch" aria-hidden="true"></span><div><span>Your mix</span><code id="flat-mix-hex"></code></div></div>
+        </div>
+        <p id="match-notes"></p>
+      </div>
+      <div class="result-recipes"><p id="recipe"></p><p id="target-recipe" hidden></p></div>
+      <div class="result-actions">
+        <button id="review-cards" class="ui-action icon-only result-control" type="button" aria-label="View 3D color cards" title="View 3D color cards"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#swatch-compare"></use></svg></button>
+        <button id="copy-result" class="ui-action icon-only result-control" type="button" aria-label="Copy result and recipe" title="Copy result and recipe" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#copy"></use></svg></button>
+      </div>
+      <textarea id="share-fallback" aria-label="Result and recipe to copy" readonly hidden></textarea>
+    </div>
+  </section>
+
+  <article class="guide" id="guide">
+    <h2>How to play</h2>
+    <p>Paint Swirl Game is a free online color mixing game. Start in Daily Color to match a color swatch, or open Daily Car Paint to match the finish on a vehicle. Both daily targets are available in your browser without an account.</p>
+    <ol class="guide-steps">
+      <li><h3>Scoop pigments</h3><p>Tap a jar in the 3D studio or a pigment button. The palette knife scoops one part into the dish. Each mix holds up to 30 parts.</p></li>
+      <li><h3>Fold the paint</h3><p>Choose the palette knife or mixing stick. Drag it across the dish, or select Mix to fold the paint into wet ribbons.</p></li>
+      <li><h3>Compare color cards</h3><p>Daily Color gives you three submissions. Score a mix to see the target and your mix on two held color cards. Use the color difference and feedback to adjust your next mix.</p></li>
+    </ol>
+    <h2>Take your paint into the booth</h2>
+    <p>In Daily Car Paint, study the target finish on the featured vehicle and add pigments to the spray gun cup. Select Mix &amp; spray when you are ready to use your one daily coating. Rotate the results to compare the two finishes on the same vehicle under the same lights.</p>
+    <h2>Questions about mixing</h2>
+    <details><summary>What happens when I mix black and white?</summary><p>Black and white give a neutral gray. Raising the proportion of white makes the shade lighter. A half-and-half mixture can land far from what you would get by averaging the on-screen color values.</p></details>
+    <details><summary>Why do yellow and blue make green?</summary><p>This palette simulates pigment absorption and scattering. Yellow and deep blue pigments both reflect some green light, and a balanced mixture can bring that overlap forward. The hue depends on the pigments and proportions.</p></details>
+    <details><summary>How is a mix scored?</summary><p>Both cards show the same sRGB base colors used in the CIEDE2000 color difference calculation. A lower ΔE₀₀ gives you a higher score, with 100 reserved for an exact match. The car’s lighting and clearcoat leave the score unchanged.</p></details>
+    <details><summary>When does the daily challenge change?</summary><p>Each mode gets a new target at midnight UTC. Your progress for the day is stored in this browser. Practice gives you as many targets as you want and keeps its own session open while you switch modes.</p></details>
+  </article>
+</main>
+</div></body></html>
