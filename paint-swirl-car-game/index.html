@@ -44,7 +44,7 @@
 </div></header>
   <main id="main" class="shell detail-page car-section game-page">
   <section class="intro detail-intro" aria-labelledby="car-page-title">
-    <div><h1 id="car-page-title">Paint Swirl <em>Car Game</em></h1><p>Choose a Bugatti Chiron or Mercedes-Benz G-Class and match the daily paint color.</p></div>
+    <div><h1 id="car-page-title">Paint Swirl <em>Car Game</em></h1><p>Match the daily paint color or spray any HEX color in Free Paint. Copy the applied color as HEX or RGB.</p></div>
     <nav class="game-modes" aria-label="Game modes">
       <a href="/paint-swirl-daily-game/" data-game-mode="color">
         <img src="/assets/paintswirlgame-mode-daily.webp" alt="" width="384" height="216" decoding="async">
@@ -60,14 +60,23 @@
       </a></nav>
   </section>
   <section class="game-player" id="play" aria-label="Play Paint Swirl Game">
-    <div class="game-hints" id="game-instructions"><p>Choose a car, add pigments to the spray cup, then select Mix &amp; Spray. You get one daily coat.</p></div>
+    <div class="game-hints" id="game-instructions"><p>Mix one daily coat or choose Free Paint to spray any HEX color. Both modes give you a copyable paint code.</p></div>
     <iframe class="game-frame" src="/play/#car" title="Paint Swirl Game player" aria-describedby="game-instructions" loading="eager" allow="clipboard-write"></iframe>
     <a class="inline-link" href="/play/#car">Open the game on its own</a>
   </section>
   <nav class="page-jumps" aria-label="Car page shortcuts">
     <a href="#garage"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg>Choose a vehicle preview</a>
     <a href="#paint-booth"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#spray"></use></svg>How spraying works</a>
+    <a href="#car-paint-instructions"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg>Use a paint code</a>
   </nav>
+  <section id="car-paint-instructions" class="mode-section" aria-labelledby="paint-instructions-title">
+    <h2 id="paint-instructions-title">Use your paint code in a game</h2>
+    <p>Mix pigments and finish your daily coat, or enter a color in Free Paint and select Spray color. Copy HEX for a field that accepts codes like <code>#365A72</code>, or RGB for separate red, green and blue values.</p>
+    <h3>GTA Online</h3>
+    <ol><li>Sign in to Rockstar Games with the account connected to GTA Online. Open Crews from the account menu and choose a crew you can edit.</li><li>Set the closest available crew color and save. Community HEX workflows depend on what the current editor accepts.</li><li>Set the crew as active. In Los Santos Customs, open Respray, then Primary Color and Crew Color. Preview the coat before buying.</li></ol>
+    <h3>FiveM and GTA VI</h3>
+    <p>On FiveM, open the server's custom paint menu if it offers one and enter the requested HEX or RGB format. In GTA VI, use the color as a reference at a mod shop. Open Cosmetics, then Respray, and compare the available colors and paint types on the car.</p>
+  </section>
   <section id="garage" class="mode-section car-garage" aria-labelledby="garage-title">
     <header class="section-heading">
       <span class="section-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg></span>
@@ -171,7 +180,7 @@
       <span class="mode-cover"><img src="/assets/paintswirlgame-booth.webp" alt="Concept illustration of a green sports car in a paint booth" loading="lazy"></span>
       <div class="mode-body">
         <span class="mode-icon"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#car"></use></svg></span>
-        <div><h2>Car</h2><p>Choose a car, match the daily color, and compare both finishes after one spray.</p></div>
+        <div><h2>Car</h2><p>Match a daily target or spray your own color, then copy the applied HEX or RGB.</p></div>
         <span class="mode-arrow"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow"></use></svg></span>
       </div>
     </a>

@@ -4,6 +4,11 @@ import {
 } from './pigments.js';
 
 const byId = id => document.getElementById(id);
+const carModes=byId('car-modes');
+const freeForm=byId('free-paint');
+const freePicker=byId('free-picker');
+const freeHex=byId('free-hex');
+const carOnly=document.documentElement.hasAttribute('data-car-only');
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const carPicker = byId('daily-vehicle');
 const carChoices = carPicker.querySelectorAll('input[name="car-model"]');
@@ -24,9 +29,9 @@ const storagePrefix = 'chroma-garage:v1:';
 const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
 const pigmentButtons = [];
 let mixingTool = 'knife';
-const allowedModes = ['color','car','practice'];
-const modeNames = {color:'Daily Color',car:'Daily Car Paint',practice:'Practice'};
-let mode = allowedModes.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'color';
+const allowedModes = carOnly ? ['car','custom'] : ['color','car','custom','practice'];
+const modeNames = {color:'Daily Color',car:'Daily Challenge',custom:'Free Paint',practice:'Practice'};
+let mode = allowedModes.includes(location.hash.slice(1)) ? location.hash.slice(1) : allowedModes[0];
 let practiceIndex = 0;
 let challenge;
 let session;
@@ -44,26 +49,95 @@ let copying = false;
 let submitting = false;
 let studio = null;
 let storageAvailable = true;
+const freeColorKey='paint-swirl:free-coat';
+const defaultCoat='#365A72';
+const isBooth=()=>mode==='car' || mode==='custom';
+const isDaily=()=>mode==='car' || mode==='color';
+const normalizeHex=value=>/^#?[0-9a-f]{6}$/i.test(value.trim()) ? '#' + value.trim().replace(/^#/,'').toUpperCase() : null;
+let freeCoat;
+let freeModel;
+let freeSpray;
+// 只为写入失败的日题保留页内副本，正常存档仍通过 storage 事件跨标签同步。
+const pendingSaves=new Map();
 
 const key = () => `${storagePrefix}${mode}:${challenge.key}`;
 const feedback = message => byId('feedback').textContent = message;
 const attemptLimit=()=>mode==='car' ? carAttempts : maxAttempts;
-const restoreSession = raw => replaySession(raw,challenge.hex,mode,challenge.model);
+const restoreSession = raw => replaySession(raw,challenge.hex,isBooth() ? 'car' : mode,challenge.model);
 
 function readSave(storageKey) {
+  if(pendingSaves.has(storageKey)) return pendingSaves.get(storageKey);
   try {
-    return JSON.parse(localStorage.getItem(storageKey));
+    const stored=localStorage.getItem(storageKey);
+    if(stored!==null || !carOnly) return JSON.parse(stored);
+    // 独立车漆页旧版用两个不同的前缀。只读唯一匹配的旧日题或自选色，不删除原记录。
+    const free=storageKey===freeColorKey;
+    const suffix=free ? ':free-coat' : ':v1:car:'+challenge.key;
+    const matches=Object.keys(localStorage).filter(name=>name.endsWith(suffix) &&
+      /^[a-z]+-[a-z]+$/.test(name.slice(0,-suffix.length)));
+    if(matches.length!==1) return null;
+    const previous=JSON.parse(localStorage.getItem(matches[0]));
+    if(free) return typeof previous==='string' ? normalizeHex(previous) : null;
+    return Array.isArray(previous?.recipe) && Array.isArray(previous?.attempts) ? previous : null;
   } catch {
     return null;
   }
 }
 
+function renderPaintCode() {
+  const hex=mode==='custom' ? freeCoat : mode==='car' ? session.attempts[0]?.hex : null;
+  byId('paint-code').hidden=!hex;
+  byId('coat-dot').style.backgroundColor=hex??'';
+  byId('coat-score').hidden=mode!=='car' || !hex;
+  byId('coat-score').textContent=mode==='car' && hex ? session.attempts[0].score+'/100' : '';
+  updatePreview();
+  byId('paint-hex').value=hex??'';
+  byId('paint-rgb').value=hex ? hex.slice(1).match(/../g).map(pair=>parseInt(pair,16)).join(', ') : '';
+  byId('paint-copy-status').textContent='';
+}
+
+function updatePreview() {
+  if(!session || !isBooth()) return;
+  const color=mode==='custom' ? freeCoat : challenge.hex;
+  const result=mode==='car' && view==='car-results' && session.attempts[0];
+  const flat=byId('flat-preview');
+  flat.hidden=Boolean(studio?.carReady());
+  flat.style.background=result ? `linear-gradient(to right,${color} 50%,${result.hex} 50%)` : color;
+  byId('orbit-controls').hidden=!flat.hidden;
+  byId('canvas-hint').hidden=!flat.hidden || !!result;
+  byId('coat-label').textContent=flat.hidden ? 'Applied color' : 'Base color';
+  canvas.tabIndex=flat.hidden ? 0 : -1;
+  canvas.setAttribute('aria-hidden',String(!flat.hidden));
+}
+
+function showStorageNotice() {
+  const notice=byId('storage-notice');
+  notice.hidden=mode==='practice' || !pendingSaves.has(mode==='custom'?freeColorKey:key());
+  notice.textContent=notice.hidden ? '' : 'Saved in this tab only. Reloading may lose your progress.';
+}
+
+async function copyPaintCode(format) {
+  const field=byId('paint-'+format);
+  const code=field.value;
+  const activeMode=mode;
+  if(!code) return;
+  try {
+    await navigator.clipboard.writeText(code);
+    if(mode===activeMode && field.value===code) byId('paint-copy-status').textContent=format.toUpperCase()+' copied.';
+  } catch {
+    if(mode!==activeMode || field.value!==code) return;
+    field.focus();
+    field.select();
+    byId('paint-copy-status').textContent='Code selected. Use your device’s Copy command.';
+  }
+}
+
 function snapshot() {
   return {
-    recipe:session.recipe,
+    recipe:[...session.recipe],
     mixed:session.mixed,
     attempts:session.attempts.map(attempt=>attempt.recipe),
-    undo:undoStack,
+    undo:[...undoStack],
     ...(mode==='car' ? {model:session.model} : {}),
   };
 }
@@ -87,16 +161,22 @@ function save() {
       record.attempts=current.attempts.map(attempt=>attempt.recipe);
     }
     localStorage.setItem(key(),JSON.stringify(record));
+    pendingSaves.delete(key());
+    storageAvailable=true;
+  } catch {
+    storageAvailable=false;
+    pendingSaves.set(key(),record);
+  }
+  showStorageNotice();
+  if(!storageAvailable) return;
+  try {
     for(let i=localStorage.length-1;i>=0;i--) {
       const name=localStorage.key(i);
       if(name?.startsWith(storagePrefix) && name.slice(-10)<today(new Date(Date.now()-32*86400000))) {
         localStorage.removeItem(name);
       }
     }
-    storageAvailable=true;
-  } catch {
-    storageAvailable=false;
-  }
+  } catch { /* 清理旧记录失败不影响已保存的本轮。 */ }
 }
 
 function load(raw) {
@@ -131,6 +211,11 @@ function syncPaint() {
 function show(next) {
   if(view!==next) drag=null;
   view=next;
+  if(!isBooth()) {
+    byId('flat-preview').hidden=true;
+    canvas.tabIndex=0;
+    canvas.removeAttribute('aria-hidden');
+  }
   studio?.show(view);
   byId('show-deck').setAttribute('aria-pressed',String(view==='mix'));
   byId('show-cards').setAttribute('aria-pressed',String(view==='cards'));
@@ -149,8 +234,9 @@ function show(next) {
   }[view]);
   byId('canvas-hint').textContent=view==='mix' ?
     'Tap a jar to scoop · Drag to mix' : 'Drag to rotate the car';
-  if(!studio) status('3D is unavailable. You can still mix and score below.');
+  if(!studio) status(isBooth() ? '3D unavailable · Color preview' : '3D is unavailable. You can still mix and score below.');
   else if(view==='car' || view==='car-results') studio.selectCar(session.model);
+  updatePreview();
 }
 
 function showCards(animate=true) {
@@ -163,10 +249,16 @@ function showCards(animate=true) {
   show('cards');
 }
 
-function status(message) {
+function status(message,retry=false) {
   byId('scene-status').textContent=message;
   byId('scene-status').hidden=!message;
+  byId('retry-vehicle').hidden=!retry;
+  updatePreview();
 }
+
+byId('retry-vehicle').addEventListener('click',()=>{
+  if(isBooth() && studio) studio.selectCar(session.model);
+});
 
 function presentCarResult() {
   const attempt=session.attempts[0];
@@ -259,15 +351,23 @@ function renderAttempts() {
 
 function render() {
   const count=countDrops(session.recipe);
-  const isCar=mode==='car';
+  const isCar=isBooth();
+  const custom=mode==='custom';
   const finished=session.attempts.length===attemptLimit();
   const hex=session.mixed ? mixPaint(session.recipe) : null;
   const matching=session.attempts.some(attempt=>attempt.hex===hex);
   byId('challenge-title').textContent=modeNames[mode];
-  byId('challenge-date').textContent=mode==='practice' ? `${practiceIndex + 1} / ${practiceColorCount}` : `${challenge.key} UTC`;
+  byId('challenge-date').textContent=custom ? '' : mode==='practice' ? `${practiceIndex + 1} / ${practiceColorCount}` : `${challenge.key} UTC`;
   byId('target-label').textContent=mode==='practice' ? challenge.name : 'Target';
-  byId('result-title').textContent={color:'Daily results',car:'Car paint results',practice:'Practice results'}[mode];
-  carPicker.hidden=!isCar;
+  byId('result-title').textContent=isCar ? 'Car paint results' : mode==='practice' ? 'Practice results' : 'Daily results';
+  carModes.hidden=!isCar;
+  freeForm.hidden=!custom;
+  document.querySelector('.console').toggleAttribute('data-free-paint',custom);
+  byId('main').toggleAttribute('data-booth',isCar);
+  byId('main').toggleAttribute('data-finished',mode==='car' && finished && !carRun);
+  showStorageNotice();
+  byId('daily-vehicle-limit').hidden=custom;
+  carPicker.hidden=!isCar || finished;
   if(isCar) {
     carPicker.disabled=finished || Boolean(carRun);
     for(const choice of carChoices) choice.checked=choice.value===session.model;
@@ -281,7 +381,7 @@ function render() {
   byId('submit').hidden=isCar;
   byId('view-controls').hidden=isCar || session.attempts.length===0;
   byId('new-practice').hidden=mode!=='practice';
-  byId('scorecard').hidden=mode==='practice';
+  byId('scorecard').hidden=mode==='practice' || custom || (mode==='car' && (!finished || !!carRun));
   colorChip('target-swatch','target-hex',challenge.hex);
   colorChip('mix-swatch','mix-hex',hex);
   byId('drop-count').textContent=`${count}/${maxDrops} drops`;
@@ -307,7 +407,8 @@ function render() {
     button.setAttribute('aria-label',`Add ${pigments[i].full}, ${session.recipe[i]} drops added`);
   });
   syncPaint();
-  if(mode!=='practice') renderAttempts();
+  if(isDaily()) renderAttempts();
+  renderPaintCode();
 }
 
 function resetMotion() {
@@ -322,11 +423,21 @@ function start(nextMode) {
   studio?.stopScooping();
   studio?.cancelCarEffects();
   carRun=null;
+  freeSpray=null;
   mode=nextMode;
-  challenge=getChallenge(mode,mode==='practice' ? practiceIndex : today());
-  load(mode==='practice' ? practiceSession : readSave(key()));
+  challenge=getChallenge(isBooth() ? 'car' : mode,mode==='practice' ? practiceIndex : today());
+  load(mode==='custom' ? null : mode==='practice' ? practiceSession : readSave(key()));
   selected=session.attempts.length ? session.attempts.length-1 : null;
-  if(mode==='car') {
+  if(mode==='custom') {
+    freeCoat??=normalizeHex(String(readSave(freeColorKey)??''))??defaultCoat;
+    session.model=freeModel??session.model;
+    freeHex.value=freeCoat;
+    freePicker.value=freeCoat;
+    byId('free-error').textContent='';
+    freeHex.removeAttribute('aria-invalid');
+    studio?.setCarTarget(freeCoat);
+    show('car');
+  } else if(mode==='car') {
     if(session.attempts.length) presentCarResult();
     else {
       studio?.setCarTarget(challenge.hex);
@@ -334,11 +445,58 @@ function start(nextMode) {
     }
   } else if(session.attempts.length===maxAttempts) showCards(false);
   else show('mix');
-  document.querySelector(`#modes input[value="${mode}"]`).checked=true;
-  feedback(session.attempts.length===attemptLimit() ? 'Challenge complete.' :
+  document.querySelector(`#modes input[value="${isBooth() ? 'car' : mode}"]`).checked=true;
+  if(isBooth()) carModes.querySelector(`input[value="${mode}"]`).checked=true;
+  feedback(mode==='custom' ? 'Choose a color and spray it on your vehicle.' : session.attempts.length===attemptLimit() ? 'Challenge complete.' :
     mode==='car' ? 'Choose a vehicle, then add pigment to the spray cup.' : session.mixed ? mixedFeedback() : 'Add paint to begin.');
   byId('share-fallback').hidden=true;
   render();
+}
+
+function refreshDay() {
+  if(!challenge || !isDaily() || challenge.key===today()) return false;
+  start(mode);
+  feedback('A new UTC day has started. Check the new target before submitting.');
+  return true;
+}
+
+// 嵌入文档会随内容增高。横屏依据外层可见区域移动预览，不产生第二条滚动条。
+function followBooth() {
+  const host=window.frameElement;
+  const viewport=host ? window.parent : window;
+  const root=document.documentElement;
+  const desk=document.querySelector('.workstation');
+  const stage=canvas.closest('.stage');
+  let tick=0;
+  function place() {
+    tick=0;
+    const wide=innerWidth>=520 && viewport.innerHeight<=520 && viewport.innerWidth>viewport.innerHeight;
+    root.toggleAttribute('data-wide-booth',wide);
+    if(!wide || !isBooth()) return;
+    const available=Math.max(150,viewport.innerHeight-(host && carOnly ? 160 : 24));
+    stage.style.setProperty('--booth-max',available*16/9+'px');
+    const top=(host?.getBoundingClientRect().top??0)+desk.getBoundingClientRect().top;
+    const shift=Math.min(desk.clientHeight-stage.offsetHeight,Math.max(0,10-top));
+    stage.style.setProperty('--booth-shift',Math.max(0,shift)+'px');
+  }
+  function schedule() {
+    if(!tick) tick=requestAnimationFrame(place);
+  }
+  const observer=new ResizeObserver(schedule);
+  observer.observe(desk);
+  viewport.addEventListener('resize',schedule);
+  viewport.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('pagehide',event=>{
+    if(event.persisted) return;
+    observer.disconnect();
+    viewport.removeEventListener('resize',schedule);
+    viewport.removeEventListener('scroll',schedule);
+  });
+  place();
+}
+
+function revealBooth() {
+  canvas.scrollIntoView({block:'nearest',behavior:prefersStill.matches?'instant':'smooth'});
 }
 
 function edit(action, preserveScoop=false) {
@@ -403,21 +561,18 @@ function autoStir() {
 }
 
 function startCarCoating() {
+  if(refreshDay()) return;
   if(!countDrops(session.recipe) || carRun || session.attempts.length) return;
-  if(studio && !studio.carReady()) {
-    studio.selectCar(session.model);
-    feedback('Wait until your selected vehicle is ready.');
-    return;
-  }
+  studio?.finishPour();
   const run={key:key(),recipe:[...session.recipe],model:session.model};
   carRun=run;
   render();
-  byId('studio').scrollIntoView({block:'nearest',behavior:prefersStill.matches?'instant':'smooth'});
+  revealBooth();
   feedback('Blending pigment in the spray cup…');
 
   const active=()=>carRun===run && key()===run.key;
   const commit=()=>{
-    if(!active()) return;
+    if(!active() || refreshDay()) return;
     const saved=restoreSession(readSave(run.key));
     if(saved.attempts.length) {
       session=saved;
@@ -435,32 +590,33 @@ function startCarCoating() {
     const attempt=submitted.attempts[0];
     feedback('Spraying your mixed paint…');
     const finish=()=>{
-      if(!active()) return;
+      if(!active() || refreshDay()) return;
       presentCarResult();
       render();
       feedback(`${attempt.score}/100 · ${attempt.notes}. ${storageAvailable?'Today’s coating is complete.':'Browser storage is unavailable.'}`);
     };
-    if(studio && !prefersStill.matches) studio.sprayCar(attempt.hex,finish);
+    if(studio?.carReady() && !prefersStill.matches) studio.sprayCar(attempt.hex,finish);
     else finish();
   };
   const finishBlend=async()=>{
     animation=0;
-    if(navigator.locks) await navigator.locks.request(run.key,commit);
-    else commit();
+    try {
+      if(navigator.locks) await navigator.locks.request(run.key,commit);
+      else commit();
+    } catch(error) {
+      if(error.name==='SecurityError') commit();
+      else throw error;
+    }
   };
-  if(prefersStill.matches || !studio) {
+  if(prefersStill.matches || !studio?.carReady()) {
     void finishBlend();
     return;
   }
   let started;
   function blend(now) {
     if(!active()) return;
-    if(studio.hasPendingPour()) {
-      animation=requestAnimationFrame(blend);
-      return;
-    }
     started??=now;
-    progress=Math.min(1,(now-started)/1300);
+    progress=Math.min(1,(now-started)/1000);
     angle=progress*6;
     syncPaint();
     if(progress===1) void finishBlend();
@@ -470,6 +626,7 @@ function startCarCoating() {
 }
 
 function addPigment(i) {
+  if(!session || refreshDay()) return;
   if(countDrops(session.recipe)>=maxDrops || session.attempts.length>=attemptLimit() || carRun) return;
   edit(()=>{
     session.recipe=[...session.recipe];
@@ -477,8 +634,9 @@ function addPigment(i) {
     undoStack.push(i);
   },true);
   if(!prefersStill.matches && session.attempts.length<attemptLimit()) {
-    if(mode==='car') studio?.pourPigment(i);
-    else studio?.scoop(i);
+    if(mode==='car') {
+      if(studio?.carReady()) studio.pourPigment(i);
+    } else studio?.scoop(i);
   }
 }
 
@@ -505,22 +663,78 @@ byId('modes').addEventListener('change',event=>{
   history.replaceState(null,'',`#${event.target.value}`);
   start(event.target.value);
 });
+carModes.addEventListener('change',event=>{
+  history.replaceState(null,'',`#${event.target.value}`);
+  start(event.target.value);
+});
+freePicker.addEventListener('input',()=>{
+  freeHex.value=freePicker.value.toUpperCase();
+  byId('free-error').textContent='';
+  freeHex.removeAttribute('aria-invalid');
+});
+freeHex.addEventListener('input',()=>{
+  const hex=normalizeHex(freeHex.value);
+  if(hex) freePicker.value=hex;
+  byId('free-error').textContent='';
+  freeHex.removeAttribute('aria-invalid');
+});
+freeForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(mode!=='custom') return;
+  const hex=normalizeHex(freeHex.value);
+  if(!hex) {
+    byId('free-error').textContent='Enter six HEX digits, for example #365A72.';
+    freeHex.setAttribute('aria-invalid','true');
+    freeHex.focus();
+    return;
+  }
+  freePicker.value=hex;
+  freeHex.value=hex;
+  freeCoat=hex;
+  try {
+    localStorage.setItem(freeColorKey,JSON.stringify(hex));
+    pendingSaves.delete(freeColorKey);
+  } catch { pendingSaves.set(freeColorKey,hex); }
+  showStorageNotice();
+  revealBooth();
+  const run={};
+  freeSpray=run;
+  const finish=()=>{
+    if(freeSpray!==run) return;
+    freeSpray=null;
+    feedback(studio?.carReady() ? `Coat applied · ${hex}` : `Paint code ready · ${hex}`);
+  };
+  renderPaintCode();
+  if(studio?.carReady() && !prefersStill.matches) {
+    feedback('Spraying paint…');
+    studio.sprayCar(hex,finish);
+  } else {
+    studio?.setCarTarget(hex);
+    finish();
+  }
+});
+byId('copy-paint-hex').addEventListener('click',()=>void copyPaintCode('hex'));
+byId('copy-paint-rgb').addEventListener('click',()=>void copyPaintCode('rgb'));
 carPicker.addEventListener('change',event=>{
   const model=event.target.value;
-  if(mode!=='car' || carRun || session.attempts.length || !isCarModel(model)) return;
+  if(!isBooth() || carRun || session.attempts.length || !isCarModel(model)) return;
   session.model=model;
+  if(mode==='custom') freeModel=model;
   show('car');
-  save();
+  if(mode==='car') save();
   render();
 });
 window.addEventListener('hashchange',()=>{
+  if(!session) return;
   const requested=location.hash.slice(1);
   if(allowedModes.includes(requested) && mode!==requested) start(requested);
 });
 window.addEventListener('storage',event=>{
-  if(mode==='practice' || event.key!==key() || !event.newValue) return;
-  const incoming=restoreSession(readSave(key()));
+  if(!session || !isDaily() || event.key!==key() || !event.newValue) return;
+  let incoming;
+  try { incoming=restoreSession(JSON.parse(event.newValue)); } catch { return; }
   if(incoming.attempts.length<=session.attempts.length) return;
+  pendingSaves.delete(key());
   if(mode==='car') {
     resetMotion();
     session=incoming;
@@ -570,7 +784,7 @@ byId('mixing-tools').addEventListener('change', event => {
   syncPaint();
 });
 byId('submit').addEventListener('click',async()=>{
-  if(mode==='car' || submitting) return;
+  if(isBooth() || submitting || refreshDay()) return;
   if(mode==='practice') {
     if(session.mixed) feedback(`Score: ${grade(challenge.hex,mixPaint(session.recipe)).score}/100`);
     return;
@@ -581,7 +795,7 @@ byId('submit').addEventListener('click',async()=>{
   submitting=true;
   byId('submit').disabled=true;
   function submit() {
-    if(key()!==currentKey || !session.mixed || candidate.some((n,i)=>n!==session.recipe[i])) return;
+    if(refreshDay() || key()!==currentKey || !session.mixed || candidate.some((n,i)=>n!==session.recipe[i])) return;
     if(mode!=='practice' && storageAvailable) {
       const saved=replaySession(readSave(currentKey),challenge.hex);
       if(saved.attempts.length>session.attempts.length) {
@@ -695,16 +909,26 @@ canvas.addEventListener('keydown',event=>{
   }
 });
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden && mode!=='practice' && challenge.key!==today()) start(mode);
+  if(!document.hidden) refreshDay();
 });
-window.setInterval(()=>{
-  if(mode!=='practice' && challenge.key!==today()) start(mode);
-},30000);
+window.setInterval(refreshDay,30000);
 
+let moduleTimeout;
 try {
-  studio=(await import('./studio.js')).createStudio(canvas,status);
+  const scene=await Promise.race([
+    import('./studio.js'),
+    new Promise((_,reject)=>{moduleTimeout=setTimeout(()=>reject(new Error('3D load timed out')),8000);}),
+  ]);
+  studio=scene.createStudio(canvas,status);
 } catch {
   document.querySelector('.stage').classList.add('no-3d');
-  status('3D is unavailable in this browser. Color mixing and scoring are still available.');
+} finally {
+  clearTimeout(moduleTimeout);
 }
-start(mode);
+start(allowedModes.includes(location.hash.slice(1)) ? location.hash.slice(1) : mode);
+byId('game-boot').hidden=true;
+byId('modes').disabled=false;
+byId('main').hidden=false;
+if('ResizeObserver' in window) followBooth();
+document.documentElement.dataset.studioReady='true';
+if(window.parent!==window) window.parent.postMessage('paint-studio-ready',location.origin);

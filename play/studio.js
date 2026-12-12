@@ -782,8 +782,10 @@ export function createStudio(canvas, report) {
   }
 
   function reportSceneStatus() {
-    report(contextPaused ? '3D paused. You can still mix and score below.' :
-      mode==='car' || mode==='car-results' ? vehicleMessage : mode==='cards' ? cardMessage : '');
+    const inBooth=mode==='car' || mode==='car-results';
+    report(contextPaused ? '3D paused. Color tools are available.' :
+      inBooth ? vehicleMessage : mode==='cards' ? cardMessage : '',
+      inBooth && !contextPaused && !requested && !!vehicleMessage);
   }
 
   async function selectCar(id) {
@@ -805,13 +807,15 @@ export function createStudio(canvas, report) {
       if(requested!==id) return;
       active=car;
       pivot.add(active);
+      // 车模就绪时异步准备调色杯材质，避免第一滴颜料触发同步着色器编译。
+      renderer.compileAsync(sprayer.fluid,camera,scene).catch(()=>{});
       vehicleMessage='';
       reportSceneStatus();
       invalidate();
     } catch {
       if(requested!==id) return;
       requested='';
-      vehicleMessage='Vehicle failed to load. Reopen the booth to retry.';
+      vehicleMessage='3D unavailable · Color preview';
       reportSceneStatus();
     }
   }
@@ -898,7 +902,12 @@ export function createStudio(canvas, report) {
     selectCar,
     carReady() {return Boolean(active) && !contextPaused;},
     cancelCarEffects,
-    hasPendingPour() {return Boolean(pour || pourQueue.length);},
+    finishPour() {
+      // 提交后按完整配方混合，合并尚未播放的逐滴动画。
+      pour=null;
+      pourQueue.length=0;
+      invalidate();
+    },
     pourPigment(index) {pourQueue.push(index);invalidate();},
     rotate(amount,animate=false) {
       spinGoal+=amount;

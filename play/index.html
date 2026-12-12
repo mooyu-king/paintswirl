@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="robots" content="noindex, follow"><title>Play Paint Swirl Game</title><link rel="stylesheet" href="/play/style.css?v=259663a5129a"><style>#player-root{display:flow-root}.in-site-player body{background:transparent}.in-site-player .wrap{width:100%;margin-inline:0}.in-site-player .intro,.in-site-player .guide,.in-site-player .player-home{display:none}.in-site-player .workstation{box-shadow:none}.player-home{display:inline-flex;align-items:center;min-height:44px}</style><script>if(window.parent!==window)document.documentElement.classList.add('in-site-player')</script><script type="importmap">{"imports":{"/play/game.js":"/play/game.js?v=259663a5129a","/play/studio.js":"/play/studio.js?v=259663a5129a","/play/studio-props.js":"/play/studio-props.js?v=259663a5129a","/play/card-grip.js":"/play/card-grip.js?v=259663a5129a","/play/pigments.js":"/play/pigments.js?v=259663a5129a","/play/vendor/environments/RoomEnvironment.js":"/play/vendor/environments/RoomEnvironment.js?v=259663a5129a","/play/vendor/loaders/GLTFLoader.js":"/play/vendor/loaders/GLTFLoader.js?v=259663a5129a","/play/vendor/spectral.cjs":"/play/vendor/spectral.js?v=259663a5129a","/play/vendor/three.core.min.js":"/play/vendor/three.core.min.js?v=259663a5129a","/play/vendor/three.module.min.js":"/play/vendor/three.module.min.js?v=259663a5129a","/play/vendor/utils/BufferGeometryUtils.js":"/play/vendor/utils/BufferGeometryUtils.js?v=259663a5129a","three":"/play/vendor/three.module.min.js?v=259663a5129a"}}</script><script type="module" src="/play/game.js?v=259663a5129a"></script></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="robots" content="noindex, follow"><title>Play Paint Swirl Game</title><link rel="stylesheet" href="/play/style.css?v=112c2d0eb626"><style>#player-root{display:flow-root}.in-site-player body{background:transparent}.in-site-player .wrap{width:100%;margin-inline:0}.in-site-player .intro,.in-site-player .guide,.in-site-player .player-home,[data-car-only] #modes,[data-car-only] .guide{display:none}.in-site-player .workstation{box-shadow:none}.player-home{display:inline-flex;align-items:center;min-height:44px}</style><script>if(window.parent!==window)document.documentElement.classList.add('in-site-player')</script><script type="importmap">{"imports":{"/play/game.js":"/play/game.js?v=112c2d0eb626","/play/studio.js":"/play/studio.js?v=112c2d0eb626","/play/studio-props.js":"/play/studio-props.js?v=112c2d0eb626","/play/card-grip.js":"/play/card-grip.js?v=112c2d0eb626","/play/pigments.js":"/play/pigments.js?v=112c2d0eb626","/play/vendor/environments/RoomEnvironment.js":"/play/vendor/environments/RoomEnvironment.js?v=112c2d0eb626","/play/vendor/loaders/GLTFLoader.js":"/play/vendor/loaders/GLTFLoader.js?v=112c2d0eb626","/play/vendor/spectral.cjs":"/play/vendor/spectral.js?v=112c2d0eb626","/play/vendor/three.core.min.js":"/play/vendor/three.core.min.js?v=112c2d0eb626","/play/vendor/three.module.min.js":"/play/vendor/three.module.min.js?v=112c2d0eb626","/play/vendor/utils/BufferGeometryUtils.js":"/play/vendor/utils/BufferGeometryUtils.js?v=112c2d0eb626","three":"/play/vendor/three.module.min.js?v=112c2d0eb626"}}</script><script type="module" onerror="document.documentElement.dataset.studioFailed=1" src="/play/game.js?v=112c2d0eb626"></script></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
   <symbol id="droplet" viewBox="0 0 24 24">
     <path d="M12 3.2c-1.9 2.7-6.7 7-6.7 11.1a6.7 6.7 0 0 0 13.4 0c0-4.1-4.8-8.4-6.7-11.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
     <path d="M8.4 14a3.7 3.7 0 0 0 3.7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -99,14 +99,23 @@
 </svg>
 <div id="player-root"><a class="player-home wrap" href="/">Paint Swirl Game home</a><section class="intro wrap" id="play">
   <div><h1>Paint Swirl <em>Game</em></h1><p>A daily paint-mixing challenge. Match the color, then see it in the paint booth.</p></div>
-  <fieldset id="modes" class="modes" aria-label="Game mode">
+  <fieldset id="modes" class="modes" aria-label="Game mode" disabled>
     <label title="Daily Color"><input type="radio" name="mode" value="color" checked><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#calendar"></use></svg><span>Daily Color</span></span></label>
     <label title="Daily Car Paint"><input type="radio" name="mode" value="car"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#car"></use></svg><span>Daily Car Paint</span></span></label>
     <label title="Practice"><input type="radio" name="mode" value="practice"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#practice"></use></svg><span>Practice</span></span></label>
   </fieldset>
 </section>
 
-<main class="wrap" id="main">
+<div class="wrap boot-screen" id="game-boot">
+  <span role="status">Preparing the paint studio…</span>
+  <span class="boot-failed" role="alert">The studio couldn’t load. Check your connection and try again.</span>
+  <a class="ui-action" href=""><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#rotate-right"></use></svg>Reload studio</a>
+</div>
+<main class="wrap" id="main" hidden>
+  <fieldset class="vehicles car-modes" id="car-modes" aria-label="Car paint mode" hidden>
+    <label><input type="radio" name="car-mode" value="car" checked><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#calendar"></use></svg>Daily Challenge</span></label>
+    <label><input type="radio" name="car-mode" value="custom"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#droplet"></use></svg>Free Paint</span></label>
+  </fieldset>
   <section class="workstation" aria-label="Paint workstation">
     <div class="stage">
       <canvas id="studio" aria-label="Interactive 3D mixing deck" tabindex="0"></canvas>
@@ -118,7 +127,11 @@
           <button id="show-cards" class="ui-action icon-only" type="button" aria-label="Color cards" title="Color cards" aria-pressed="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#cards"></use></svg></button>
         </div>
       </div>
-      <p id="scene-status" class="scene-status" role="status" hidden></p>
+      <div id="flat-preview" hidden aria-hidden="true"></div>
+      <div class="scene-message">
+        <p id="scene-status" class="scene-status" role="status" hidden></p>
+        <button id="retry-vehicle" class="ui-action" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#rotate-right"></use></svg>Retry 3D</button>
+      </div>
       <div id="orbit-controls" class="orbit-controls" hidden>
         <button id="orbit-left" class="ui-action icon-only" type="button" aria-label="Rotate vehicle left" title="Rotate vehicle left"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rotate-left"></use></svg></button>
         <button id="orbit-right" class="ui-action icon-only" type="button" aria-label="Rotate vehicle right" title="Rotate vehicle right"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#rotate-right"></use></svg></button>
@@ -136,7 +149,7 @@
 
     <div class="console">
       <div class="console-title"><h2 id="challenge-title">Daily Color</h2><span id="challenge-date"></span></div>
-      <div class="swatches">
+      <div class="swatches" data-challenge-control>
         <div><div id="target-swatch" class="swatch"></div><strong id="target-label">Target</strong><code id="target-hex"></code></div>
         <div><div id="mix-swatch" class="swatch empty"></div><strong>Your mix</strong><code id="mix-hex">—</code></div>
       </div>
@@ -146,26 +159,49 @@
           <label><input type="radio" name="car-model" value="chiron"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#sport"></use></svg><span>Bugatti Chiron</span></span></label>
           <label><input type="radio" name="car-model" value="g-class"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#suv"></use></svg><span>Mercedes G-Class</span></span></label>
         </div>
-        <p id="daily-vehicle-limit">One coat per day</p>
+        <p id="daily-vehicle-limit">Spraying locks today’s coat · Resets at 00:00 UTC</p>
       </fieldset>
-      <div class="palette-heading"><h3 id="pigment-title">Pigments</h3><span id="drop-count"></span></div>
-      <div class="pigments" id="pigments"></div>
+      <form id="free-paint" class="free-paint" hidden>
+        <div class="paint-inputs">
+          <label>Choose color<input id="free-picker" type="color" value="#365a72"></label>
+          <label>HEX<input id="free-hex" type="text" value="#365A72" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="free-error"></label>
+        </div>
+        <p id="free-error" class="paint-input-error" role="status"></p>
+        <button class="ui-action" type="submit"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#droplet"></use></svg><span>Spray color</span></button>
+      </form>
+      <div class="palette-heading" data-challenge-control><h3 id="pigment-title">Pigments</h3><span id="drop-count"></span></div>
+      <div class="pigments" id="pigments" data-challenge-control></div>
       <fieldset class="mixing-tools vehicles" id="mixing-tools" aria-label="Mixing tool">
         <label title="Palette knife"><input type="radio" name="mixing-tool" value="knife" checked><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#knife"></use></svg><span>Palette knife</span></span></label>
         <label title="Mixing stick"><input type="radio" name="mixing-tool" value="stick"><span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#stick"></use></svg><span>Mixing stick</span></span></label>
       </fieldset>
-      <div class="progress-line"><label for="stir-progress">Blended</label><progress id="stir-progress" max="100" value="0"></progress><span id="progress-number">0%</span></div>
-      <div class="utility-actions">
+      <div class="progress-line" data-challenge-control><label for="stir-progress">Blended</label><progress id="stir-progress" max="100" value="0"></progress><span id="progress-number">0%</span></div>
+      <div class="utility-actions" data-challenge-control>
         <button id="undo" class="ui-action icon-only" type="button" aria-label="Undo last drop" title="Undo last drop"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#undo-arrow"></use></svg></button>
         <button id="clear" class="ui-action icon-only" type="button" aria-label="Empty mixing deck" title="Empty mixing deck"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#trash"></use></svg></button>
         <a id="daily-home" class="ui-action icon-only" href="/" target="_top" aria-label="Back to game home" title="Back to game home" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#home"></use></svg></a>
         <button id="new-practice" class="ui-action icon-only" type="button" aria-label="Next practice color" title="Next practice color" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#arrow"></use></svg></button>
       </div>
-      <div class="actions">
+      <div class="actions" data-challenge-control>
         <button id="stir" class="ui-action icon-only" type="button" aria-label="Mix paint" title="Mix paint"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#mix"></use></svg><span id="car-stir-text" hidden>Mix &amp; spray</span></button>
         <button id="submit" class="ui-action" type="button" aria-label="Score mix" title="Score mix"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#trophy"></use></svg><span>Score</span></button>
       </div>
+      <section id="paint-code" class="paint-code" aria-labelledby="paint-code-title" hidden>
+        <h3 id="paint-code-title"><span id="coat-dot" aria-hidden="true"></span><span id="coat-label">Applied color</span><strong id="coat-score" hidden></strong></h3>
+        <div class="paint-code-values">
+          <label>HEX<input id="paint-hex" type="text" readonly></label>
+          <label>RGB<input id="paint-rgb" type="text" readonly></label>
+        </div>
+        <div class="paint-code-actions">
+          <button id="copy-paint-hex" class="ui-action" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"></use></svg><span>Copy HEX</span></button>
+          <button id="copy-paint-rgb" class="ui-action" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"></use></svg><span>Copy RGB</span></button>
+        </div>
+        <p id="paint-copy-status" role="status"></p>
+        <p>Base color only. Choose the finish in game.</p>
+        <a class="paint-guide-link" id="paint-guide-link" href="/paint-swirl-car-game/#car-paint-instructions" target="_top"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#help"></use></svg>How to use the code</a>
+      </section>
       <p class="feedback" id="feedback" role="status"></p>
+      <p class="feedback" id="storage-notice" role="status" hidden></p>
     </div>
   </section>
   <section id="scorecard" class="result" aria-labelledby="result-title" hidden>
@@ -208,7 +244,11 @@
       <li><h3>Compare color cards</h3><p>Daily Color gives you three submissions. Score a mix to see the target and your mix on two held color cards. Use the color difference and feedback to adjust your next mix.</p></li>
     </ol>
     <h2>Take your paint into the booth</h2>
-    <p>In Daily Car Paint, choose the Bugatti Chiron or Mercedes-Benz G-Class and study the target finish. Add pigment to the spray gun cup, then select Mix &amp; spray to use your one daily coat. Rotate both views to compare the finishes under the same lights.</p>
+    <p>Choose Daily Challenge to mix pigments against a target and score one coat per day. Choose Free Paint to enter any six-digit HEX color, apply it, and keep repainting. Both modes show the HEX and RGB of the color you actually sprayed.</p>
+    <section id="car-paint-instructions">
+      <h2>Use your paint code</h2>
+      <p>In GTA Online, set an available color on a crew you manage through the Rockstar Games website, activate that crew, then select Crew Color under Respray at Los Santos Customs. Exact HEX acceptance varies. On a FiveM server with a custom color field, use the HEX or RGB format indicated by that server. In GTA VI, open Cosmetics and Respray at a mod shop and use your code as a reference while choosing an available preset color and finish.</p>
+    </section>
     <h2>Questions about mixing</h2>
     <details><summary>What happens when I mix black and white?</summary><p>Black and white give a neutral gray. Raising the proportion of white makes the shade lighter. A half-and-half mixture can land far from what you would get by averaging the on-screen color values.</p></details>
     <details><summary>Why do yellow and blue make green?</summary><p>This palette simulates pigment absorption and scattering. Yellow and deep blue pigments both reflect some green light, and a balanced mixture can bring that overlap forward. The hue depends on the pigments and proportions.</p></details>
