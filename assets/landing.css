@@ -371,3 +371,18 @@ p, dd { color: var(--muted); line-height: 1.63; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+
+.footer-games { min-width:0 }
+.footer-games summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+.footer-games summary::-webkit-details-marker {display:none}
+.footer-games summary::after {content:"⌄"; color:var(--daily)}
+.footer-games[open] summary::after {transform:rotate(180deg)}
+.footer-games nav {max-height:176px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#978268 #191c21;padding-right:6px}
+.footer-games a {overflow-wrap:anywhere;justify-content:space-between;gap:.24em}
+.footer-games a:after {content:"↗";color:var(--daily)}
+.footer-games a:focus-visible {outline-offset:-2px}
+.site-footer .footer-links :is(h2,summary) {font:700 .92rem/1.3 "Segoe UI",system-ui,sans-serif;min-height:44px;display:flex;align-items:center;margin:0}
+@media(min-width:981px){.footer-main{grid-template-columns:minmax(176px,1fr) minmax(0,3.65fr)}.footer-links{grid-template-columns:1.1fr 1fr .9fr 1.1fr;gap:16px}}
+@media(min-width:721px) and (max-width:980px){.footer-main{grid-template-columns:1fr}.footer-links{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+@media(max-width:720px){.footer-main,.footer-links{grid-template-columns:1fr}.footer-links{gap:14px}}
+
